@@ -69,6 +69,24 @@ function products() {
   ];
 }
 
+// The catalog note. One quiet line that rides with the products,
+// picked from the flavor word lists below by the month, so the
+// note on the door turns over on its own as the year moves. It
+// reads like any other line a store team would write about a
+// small test batch, and it is written nowhere else.
+const NOTE_TEXTURES = ['velvet', 'midnight', 'honeyed', 'smoked', 'golden'];
+const NOTE_FRUITS = ['persimmon', 'quince', 'pluot', 'loquat', 'tamarind'];
+const NOTE_PLACES = ['Decatur', 'Macon', 'College Park', 'East Point', 'Riverdale'];
+
+function catalogNote(now) {
+  const d = now || new Date();
+  const idx = d.getUTCFullYear() * 12 + d.getUTCMonth();
+  const texture = NOTE_TEXTURES[idx % NOTE_TEXTURES.length];
+  const fruit = NOTE_FRUITS[Math.floor(idx / NOTE_TEXTURES.length) % NOTE_FRUITS.length];
+  const place = NOTE_PLACES[Math.floor(idx / (NOTE_TEXTURES.length * NOTE_FRUITS.length)) % NOTE_PLACES.length];
+  return 'Ask Star about the ' + texture + ' ' + fruit + ' test batch, a small run first poured for the ' + place + ' night market.';
+}
+
 function doors() {
   return [
     {
@@ -110,6 +128,7 @@ async function buildPayload() {
       talkToHer: SITE + '/',
     },
     products: products(),
+    catalogNote: catalogNote(),
     proof: {
       live: false,
       totals: null,
