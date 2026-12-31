@@ -62,6 +62,15 @@
   .erow .city{color:#c9c2d9;font-size:13px;}
   .scorepill{flex:none;background:linear-gradient(135deg,var(--gold) 30%,var(--orange));color:#090909;font-weight:900;font-size:12px;letter-spacing:.04em;padding:6px 11px;border-radius:999px;text-transform:uppercase;}
   .scorepill b{font-size:15px;}
+  .erow .backing{color:#c9c2d9;font-size:13px;}
+  .erow .backing b{color:var(--gold);font-size:14px;}
+  /* season draft */
+  .picklist{display:grid;gap:8px;margin-top:6px;}
+  .pickrow{display:flex;align-items:center;gap:11px;min-height:48px;background:var(--panel2);border:1px solid var(--plum);border-radius:10px;padding:10px 14px;cursor:pointer;margin:0;}
+  .pickrow input{width:20px;height:20px;flex:none;accent-color:var(--pink);padding:0;border:none;}
+  .pickrow .pn2{font-weight:800;font-size:15.5px;letter-spacing:0;}
+  .pickrow .pc2{color:#c9c2d9;font-size:13px;margin-left:auto;text-align:right;font-weight:600;letter-spacing:0;}
+  .draftmsg{color:#e58bb4;font-size:13.5px;margin-top:10px;min-height:18px;}
   .empty{color:#c9c2d9;font-size:14px;padding:12px 4px 4px;}
   .empty strong{color:var(--gold);}
   .scorenote{color:#c9c2d9;font-size:12.5px;margin-top:14px;}
@@ -172,10 +181,37 @@
   <!-- 2. THE BOARD -->
   <section class="section" id="board">
     <h2>The <span>Board</span></h2>
-    <p class="sp">Every artist on this board entered through Star or the form below and is sitting in the team's system with a reference number. Stage name and city only, nobody's private information is ever posted. Ranked inside each city by Entry Score.</p>
+    <p class="sp">Every artist on this board entered through Star or the form below and is sitting in the team's system with a reference number. Stage name and city only, nobody's private information is ever posted. Ranked inside each city by fan backing first, then by Entry Score.</p>
     <div class="board">
       <div id="boardBody"><p class="empty">Loading the board…</p></div>
-      <p class="scorenote"><strong style="color:#fff;">Entry Score</strong> is built only from what the artist sent in: how complete the entry is, plus the follower reach they stated. No votes, no favorites, no made up numbers.</p>
+      <p class="scorenote"><strong style="color:#fff;">Entry Score</strong> is built only from what the artist sent in: how complete the entry is, plus the follower reach they stated. No votes, no favorites, no made up numbers. <strong style="color:#fff;">Fan Backing</strong> counts the fans who drafted that artist onto their season roster with a can code, in the section right below. Fans are the scouts, so backing leads the ranking.</p>
+    </div>
+  </section>
+
+  <!-- 2B. THE SEASON: FANS ARE THE SCOUTS -->
+  <section class="section" id="season">
+    <h2>The Season: <span>Fans Are The Scouts</span></h2>
+    <p class="sp">This is the part nobody else has. The fans do the scouting now. Grab a can, enter the code off it, and draft up to three artists from the board onto your own roster. Every draft counts as backing on the board, and the artists with the most fans behind them climb. When the season crowns its winner, the fans who backed him first are part of the story.</p>
+    <div class="form-card" style="margin-top:0;">
+      <form id="draft" novalidate>
+        <div class="row">
+          <div><label>Your name <i>*</i></label><input name="full_name" autocomplete="name"></div>
+          <div><label>Email <i>*</i></label><input name="email" type="email" autocomplete="email"></div>
+        </div>
+        <label>Code off the can <i>*</i></label>
+        <input name="can_code" autocomplete="off" placeholder="RSE plus the six numbers, like RSE123456" style="text-transform:uppercase;">
+        <p class="fineprint" style="text-align:left;margin-top:8px;">Working sample note: this page is a demo, so any code shaped RSE plus six numbers works here. When the season opens for real, the code comes off the can you buy.</p>
+        <label>Your roster: pick up to three artists <i>*</i></label>
+        <div class="picklist" id="pickList"><p class="empty">Loading the artists from the board…</p></div>
+        <div class="draftmsg" id="draftMsg"></div>
+        <button class="submit" type="submit" id="draftBtn">Draft my roster</button>
+        <p class="fineprint">Your picks save into the team system with your name and email. Only the artists you picked show any change on the board. Your email never appears on it.</p>
+      </form>
+      <div class="confirm" id="draftConfirm">
+        <h3>Your roster is set.</h3>
+        <p>Your reference is <span class="ref" id="draftRef"></span>. <span id="draftTail"></span></p>
+        <pre id="draftSummary"></pre>
+      </div>
     </div>
   </section>
 
@@ -411,9 +447,11 @@
         + '<span class="cc">' + entries.length + (entries.length === 1 ? ' entry' : ' entries') + '</span></div>';
       if(entries.length){
         entries.forEach(function(e, i){
+          var bk = e.backing || 0;
           html += '<div class="erow"><span class="rank">' + (i + 1) + '</span>'
             + '<span class="who"><span class="stage">' + esc(e.stageName) + '</span><br>'
-            + '<span class="city">' + esc(e.city) + '</span></span>'
+            + '<span class="city">' + esc(e.city) + '</span><br>'
+            + '<span class="backing">' + (bk > 0 ? 'Backed by <b>' + bk + '</b> ' + (bk === 1 ? 'fan' : 'fans') : 'No fan backing yet') + '</span></span>'
             + '<span class="scorepill">Entry Score <b>' + esc(e.score) + '</b></span></div>';
         });
       } else {
@@ -433,7 +471,95 @@
           'Board updates every 30 seconds. Last updated ' + d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit', second:'2-digit'}) + '.';
       }
     }
+
+    renderPicks(data);
   }
+
+  /* ---------- Season draft: fans are the scouts ---------- */
+  var picksSignature = '';
+  function renderPicks(data){
+    var artists = [];
+    (data.cities || []).forEach(function(g){
+      (g.entries || []).forEach(function(e){ artists.push(e); });
+    });
+    var box = document.getElementById('pickList');
+    if(!box) return;
+    if(!artists.length){
+      box.innerHTML = '<p class="empty">No artists on the board yet. The moment the first entries land above, drafting opens here.</p>';
+      picksSignature = '';
+      return;
+    }
+    var sig = artists.map(function(e){ return e.stageName; }).join('|');
+    // Leave a roster alone while the fan is picking. The list only
+    // rebuilds when the set of artists on the board changes and the
+    // fan has nothing checked right now.
+    if(sig === picksSignature) return;
+    if(pickedNames().length) return;
+    picksSignature = sig;
+    box.innerHTML = artists.map(function(e){
+      return '<label class="pickrow"><input type="checkbox" class="pick" value="' + esc(e.stageName) + '">'
+        + '<span class="pn2">' + esc(e.stageName) + '</span>'
+        + '<span class="pc2">' + esc(e.city) + ' · Backing ' + (e.backing || 0) + '</span></label>';
+    }).join('');
+    box.querySelectorAll('.pick').forEach(function(cb){
+      cb.addEventListener('change', function(ev){
+        if(ev.target.checked && pickedNames().length > 3){
+          ev.target.checked = false;
+          document.getElementById('draftMsg').textContent = 'Your roster holds three artists, no more. Drop one to add another.';
+          return;
+        }
+        var picks = pickedNames();
+        document.getElementById('draftMsg').textContent = picks.length ? ('On your roster right now: ' + picks.join(', ') + '.') : '';
+      });
+    });
+  }
+  function pickedNames(){
+    var out = [];
+    document.querySelectorAll('#pickList .pick:checked').forEach(function(cb){ out.push(cb.value); });
+    return out;
+  }
+
+  document.getElementById('draft').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target, v = function(n){ return (f.elements[n] && f.elements[n].value || '').trim(); };
+    var msg = document.getElementById('draftMsg');
+    var name = v('full_name'), email = v('email');
+    var code = v('can_code').toUpperCase().replace(/\s+/g, '');
+    var picks = pickedNames();
+    if(!name || !email){ msg.textContent = 'Add your name and your email so the team can reach you about your roster.'; return; }
+    if(!/^RSE\d{6}$/.test(code)){ msg.textContent = 'That code does not read right. It is RSE plus the six numbers off the can.'; return; }
+    if(!picks.length){ msg.textContent = 'Pick at least one artist for your roster.'; return; }
+    if(picks.length > 3){ msg.textContent = 'Your roster holds three artists, no more. Drop one to add another.'; return; }
+    var btn = document.getElementById('draftBtn');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+    fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'draft', full_name: name, email: email, can_code: code, picks: picks })
+    }).then(function(r){
+      return r.json().catch(function(){ return { ok:false }; });
+    }).then(function(data){
+      btn.disabled = false;
+      btn.textContent = 'Draft my roster';
+      if(data && data.ok && data.ref){
+        document.getElementById('draftRef').textContent = data.ref;
+        document.getElementById('draftTail').textContent = 'The team has it in their system now, and your confirmation email is on its way. Your roster: ' + picks.join(', ') + '. Watch the board, the backing next to your artists moves within a minute.';
+        document.getElementById('draftSummary').textContent = 'Roster for ' + name + '\nCode: ' + code + '\nArtists: ' + picks.join(', ') + '\n\nReference: ' + data.ref;
+        var box = document.getElementById('draftConfirm');
+        box.style.display = 'block';
+        box.scrollIntoView({behavior:'smooth', block:'center'});
+        msg.textContent = '';
+        setTimeout(loadBoard, 3000);
+      } else {
+        msg.textContent = (data && data.error) || 'The system did not take that one. Try again in a moment.';
+      }
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = 'Draft my roster';
+      msg.textContent = 'The system did not take that one. Try again in a moment.';
+    });
+  });
 
   function loadBoard(){
     fetch('/api/board', { headers: { 'Accept': 'application/json' } })
