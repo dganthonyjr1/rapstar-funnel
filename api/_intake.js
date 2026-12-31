@@ -16,6 +16,17 @@
  *   type "fan"    — Join the movement signup (name, phone, email, city)
  *   type "artist" — Artist entry (contest / performance submissions)
  *   type "biz"    — Store / distributor inquiry
+ *   type "draft"  — Season roster draft (can code plus up to three
+ *                   artist picks, saved by a fan)
+ *
+ * Season draft: a fan enters the code off a can and drafts up to
+ * three artists from the live board onto a personal roster. The
+ * save carries the fan's name and email, the code, and the picked
+ * stage names on the note; the board (api/board.js) counts those
+ * picks as backing for each artist. This demo accepts any code
+ * shaped RSE plus six digits, and the board page says so in plain
+ * words. When the season opens for real, the code comes off the
+ * can the fan bought.
  *
  * SMS consent: the form's checkbox and Star's spoken ask both arrive
  * here as sms_consent (boolean true, or the string "true" / "yes").
@@ -143,8 +154,8 @@ function escapeHtml(v) {
  *
  * Returns { email: "sent"|"failed"|"skipped" }.
  */
-async function sendConfirmations({ token, contactId, type, ref, firstName, email }) {
-  const noun = type === 'artist' ? 'entry' : type === 'biz' ? 'inquiry' : 'signup';
+async function sendConfirmations({ token, contactId, type, ref, firstName, email, picks }) {
+  const noun = type === 'artist' ? 'entry' : type === 'biz' ? 'inquiry' : type === 'draft' ? 'roster' : 'signup';
   const subject = 'You are in — your RapStar demo ' + noun + ' ' + ref;
   const greeting = 'Hi ' + (firstName || 'there') + ',';
   const refCaption = 'Your RapStar demo ' + noun + ' reference';
@@ -152,7 +163,9 @@ async function sendConfirmations({ token, contactId, type, ref, firstName, email
     ? 'The team has your artist entry in their system. Here is how it works, in writing: entries are scored on views, likes, and shares, plus how complete the entry is. The rules, the judging, and the dates for the next round come to you at this email, and every entrant hears back with their result. No entry dies in a DM again.'
     : type === 'biz'
       ? 'The team has your store and distributor inquiry in their system. Here is the expectation, in writing: every real store inquiry gets an answer from the sales team at the contact info you gave. No inbox silence, no waiting on a gmail thread.'
-      : 'The team has your movement signup in their system. You get first word in your city when the 2027 flavors drop, and first word on drops, events, and contests, on the contact info you gave.';
+      : type === 'draft'
+        ? 'The team has your season roster in their system. You drafted: ' + ((picks || []).join(', ') || 'your artists') + '. Your backing now counts on the live board next to each of those names, and artists climb as more fans get behind them. Tell your people to grab a can, enter the code, and back your picks too.'
+        : 'The team has your movement signup in their system. You get first word in your city when the 2027 flavors drop, and first word on drops, events, and contests, on the contact info you gave.';
   const thanksLine = type === 'artist'
     ? 'Thanks for stepping up.'
     : type === 'biz'
@@ -253,7 +266,7 @@ async function createIntake(data) {
 
   data = data || {};
   const rawType = s(data.type);
-  const type = rawType === 'artist' ? 'artist' : rawType === 'biz' ? 'biz' : 'fan';
+  const type = rawType === 'artist' ? 'artist' : rawType === 'biz' ? 'biz' : rawType === 'draft' ? 'draft' : 'fan';
 
   // SMS consent: boolean true or "true"/"yes" is a yes, anything else
   // is a no. Stamped with the save time so the consent record carries
@@ -263,6 +276,7 @@ async function createIntake(data) {
 
   let firstName = '', lastName = '', contactFullName = '', phone = '', email = '', city = '';
   let displayName = '', detailLines = [];
+  let draftPicks = [];
 
   if (type === 'fan') {
     const fullName = s(data.full_name);
@@ -311,6 +325,44 @@ async function createIntake(data) {
     ];
     if (!displayName || !phone || !email) {
       throw fail(400, 'Missing a name, phone, or email — Star would not let that slide either. Fill them in and send again.');
+    }
+  } else if (type === 'draft') {
+    const fullName = s(data.full_name);
+    const parts = fullName.split(/\s+/).filter(Boolean);
+    firstName = parts[0] || '';
+    lastName = parts.slice(1).join(' ');
+    contactFullName = fullName;
+    phone = s(data.phone);
+    email = s(data.email);
+    city = s(data.city);
+    displayName = fullName;
+    const canCode = s(data.can_code).toUpperCase().replace(/\s+/g, '');
+    const rawPicks = Array.isArray(data.picks)
+      ? data.picks
+      : s(data.picks) ? s(data.picks).split('|') : [];
+    const picks = [];
+    rawPicks.forEach(function (p) {
+      const name = s(p);
+      if (name && picks.indexOf(name) === -1) picks.push(name);
+    });
+    draftPicks = picks;
+    detailLines = [
+      'TYPE: Season draft (RapStar demo funnel)',
+      'Full name: ' + (fullName || '-'),
+      'City: ' + (city || '-'),
+      'Phone: ' + (phone || '-'),
+      'Email: ' + (email || '-'),
+      'Can code: ' + (canCode || '-'),
+      'Drafted artists: ' + (picks.length ? picks.join(' | ') : '-'),
+    ];
+    if (!displayName || !email) {
+      throw fail(400, 'Missing your name or email. Add both and send again.');
+    }
+    if (!/^RSE\d{6}$/.test(canCode)) {
+      throw fail(400, 'That can code does not read right. It is RSE plus the six numbers off the can. Check it and send again.');
+    }
+    if (!picks.length || picks.length > 3) {
+      throw fail(400, 'Your roster holds up to three artists. Pick at least one and no more than three.');
     }
   } else {
     const contactName = s(data.biz_contact);
@@ -390,7 +442,7 @@ async function createIntake(data) {
   // Confirmation email to the visitor. Email only — this build has
   // no text path at all. Follow-on only: whatever happens here, the
   // save above already succeeded and still succeeds.
-  const notify = await sendConfirmations({ token, contactId, type, ref, firstName, email });
+  const notify = await sendConfirmations({ token, contactId, type, ref, firstName, email, picks: draftPicks });
 
   return { ref, contactId, opportunityId, notify };
 }
