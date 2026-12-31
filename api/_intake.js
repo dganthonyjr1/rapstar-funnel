@@ -6,7 +6,7 @@
  *   - api/anam-webhook.js (Star's Anam webhook tool, called mid-conversation)
  *
  * Takes one intake object (same field names the form posts) and creates, in
- * HighLevel (the CRM), in the Partner Program sub-account:
+ * the CRM, in the Partner Program sub-account:
  *   1. a contact (name, phone, email, city) tagged "rapstar-demo"
  *   2. a note on that contact carrying the full submission detail
  *   3. an opportunity in the SIA Prospecting pipeline at "New Prospect",
@@ -37,7 +37,7 @@
  *
  * After a successful save it also sends the visitor a themed
  * confirmation email in RapStar's own brand colors through the
- * HighLevel conversations API (POST /conversations/messages). EMAIL
+ * CRM conversations API (POST /conversations/messages). EMAIL
  * ONLY — there is no SMS path in this build at all (Don's call,
  * 2026-12-30). Messaging is a follow-on, never a blocker: a failed
  * send never fails the save. The outcome rides back in the resolved
@@ -50,7 +50,7 @@
  *
  * Resolves { ref, contactId, opportunityId, notify }.
  * Throws an Error with .status (HTTP-style) and .clientMessage (safe to show
- * or speak) on missing config, validation failure, or a HighLevel failure.
+ * or speak) on missing config, validation failure, or a CRM failure.
  */
 
 const GHL_BASE = 'https://services.leadconnectorhq.com';
@@ -104,7 +104,7 @@ async function ghl(path, token, body, version) {
   try { json = JSON.parse(text); } catch (e) { /* keep raw text */ }
   if (!res.ok) {
     const msg = (json && (json.message || json.error)) || text.slice(0, 200) || res.statusText;
-    throw new Error('HighLevel ' + res.status + ': ' + msg);
+    throw new Error('The CRM ' + res.status + ': ' + msg);
   }
   return json || {};
 }
@@ -117,7 +117,7 @@ function escapeHtml(v) {
 }
 
 /**
- * Sends the visitor their confirmation email through the HighLevel
+ * Sends the visitor their confirmation email through the CRM
  * conversations API: a fully themed HTML email in RapStar's own
  * brand, matching the funnel page — black background (#000000),
  * deep violet-black panels (#181124 / #24102f), their magenta-to-
@@ -360,7 +360,7 @@ async function createIntake(data) {
     });
     const contact = contactResp.contact || contactResp;
     contactId = contact.id;
-    if (!contactId) throw new Error('HighLevel did not return a contact id.');
+    if (!contactId) throw new Error('The CRM did not return a contact id.');
 
     // 2) Tag, 3) full-detail note, 4) opportunity — independent of each
     //    other once the contact exists, so they run together. That keeps
