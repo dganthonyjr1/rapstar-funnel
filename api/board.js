@@ -291,3 +291,8 @@ module.exports = async function handler(req, res) {
     }
   }
 };
+
+// The representative door (api/agent.js) reads its live proof from
+// this very builder, so the numbers an assistant quotes are the
+// numbers the board shows. Nothing else about this module changes.
+module.exports.buildBoard = buildBoard;
