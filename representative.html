@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star, the RapStar Energy Representative, Live Demonstration</title>
+<meta name="description" content="A demonstration of the representative a customer meets inside their own personal assistant. Star answers for RapStar Energy with live numbers and closes real business.">
+<style>
+  :root{
+    --black:#000000; --ink:#090909; --panel:#181124; --panel2:#24102f; --plum:#4c1c35;
+    --pink:#e10074; --violet:#8f00ff;
+    --gold:#ffe431; --orange:#f95e20;
+    --white:#ffffff; --grey:#c9c2d9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--black);color:var(--white);font-family:'Segoe UI',Arial,Helvetica,sans-serif;line-height:1.45;}
+  .wrap{max-width:680px;margin:0 auto;padding:0 14px 40px;}
+  .topbar{padding:18px 0 4px;text-align:center;}
+  .kicker{display:inline-block;background:linear-gradient(135deg,var(--pink) 30%,var(--violet));color:#fff;font-weight:800;letter-spacing:.14em;font-size:12px;padding:6px 14px;border-radius:999px;text-transform:uppercase;}
+  h1{font-size:clamp(26px,6.4vw,36px);line-height:1.12;margin:14px 0 8px;font-weight:900;}
+  h1 .g{color:var(--gold);}
+  .demo{background:var(--panel2);border:1px solid var(--plum);border-radius:14px;padding:14px 16px;color:#f2eefc;font-size:15px;margin-top:12px;}
+  .demo strong{color:var(--gold);}
+  .chat{background:var(--panel);border:2px solid var(--pink);border-radius:18px;margin-top:20px;overflow:hidden;box-shadow:0 0 0 4px rgba(143,0,255,.16), 0 18px 40px rgba(0,0,0,.55);}
+  .chathead{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--plum);}
+  .dot{width:11px;height:11px;border-radius:50%;background:#37d67a;box-shadow:0 0 10px #37d67a;flex:none;}
+  .chathead .t{font-weight:800;font-size:17px;}
+  .chathead .s{color:var(--grey);font-size:13px;}
+  .msgs{padding:16px 14px 6px;display:flex;flex-direction:column;gap:10px;min-height:320px;}
+  .msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:15.5px;line-height:1.45;overflow-wrap:break-word;}
+  .msg.star{background:var(--panel2);border:1px solid var(--plum);border-bottom-left-radius:6px;align-self:flex-start;}
+  .msg.me{background:linear-gradient(135deg,var(--pink) 30%,var(--violet));color:#fff;border-bottom-right-radius:6px;align-self:flex-end;}
+  .msg a{color:var(--gold);font-weight:700;}
+  .msg.me a{color:#fff;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 4px;}
+  .chip{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;}
+  .chip:active{transform:scale(.98);}
+  .composer{display:flex;gap:8px;padding:12px 14px 16px;}
+  .composer input{flex:1;min-width:0;padding:13px 14px;border-radius:12px;border:1px solid var(--plum);background:var(--ink);color:#fff;font-size:16px;font-family:inherit;min-height:48px;}
+  .composer input:focus{outline:2px solid var(--violet);border-color:var(--violet);}
+  .composer button{flex:none;min-height:48px;padding:0 22px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--gold) 30%,var(--orange));color:#090909;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;}
+  .composer button:disabled{opacity:.55;cursor:wait;}
+  .under{color:var(--grey);font-size:13.5px;text-align:center;margin-top:14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="kicker">A Demonstration</span>
+    <h1>Meet <span class="g">Star</span>, the Voice of RapStar Energy</h1>
+  </div>
+
+  <div class="demo">
+    <strong>What you are looking at:</strong> this is a demonstration of the representative a customer would meet inside their own personal assistant. The customer asks in plain words. Star answers with live RapStar numbers, and she closes real business right here, contest entries, store inquiries, and booked calls, before a human ever gets pulled in. Play the customer and try her.
+  </div>
+
+  <div class="chat">
+    <div class="chathead">
+      <span class="dot"></span>
+      <div>
+        <div class="t">Star, for RapStar Energy</div>
+        <div class="s">The company representative, speaking 10 languages, around the clock</div>
+      </div>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="composer" id="composer">
+      <input id="ask" type="text" autocomplete="off" placeholder="Ask Star anything">
+      <button type="submit" id="sendBtn">Send</button>
+    </form>
+  </div>
+
+  <p class="under">In a real visit, this conversation happens inside the customer's own assistant. This page lets you stand in the customer's shoes and watch Star work.</p>
+</div>
+
+<script>
+/* CHAT LOGIC START */
+/* Pure conversation logic for the representative demonstration.
+   No page elements are touched in this section, so the whole
+   conversation can be walked and proven on its own. The wiring at
+   the bottom of this script feeds it the live data and paints
+   what it returns. */
+
+var CHIPS = ['Drink prices', 'Show me the proof', 'Stock RapStar in my store', 'Enter the contest', 'Book a call'];
+var HOME_URL = 'https://rapstar.suddenimpactagency.io/';
+var BOARD_URL = 'https://rapstar.suddenimpactagency.io/live';
+var STORE_HOME = 'https://rapstarenergy.net/';
+var BOOKING_PHONE = '+1 302-618-3977';
+var BOOKING_TEL = 'tel:+13026183977';
+
+function escHtml(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function createChat(agent, board) {
+  return { agent: agent || null, board: board || null, flow: null, step: '', draft: {} };
+}
+
+function liveTotals(state) {
+  if (state.board && state.board.totals) return state.board.totals;
+  if (state.agent && state.agent.proof && state.agent.proof.totals) return state.agent.proof.totals;
+  return null;
+}
+
+function greetingMessages(state) {
+  var msgs = [];
+  msgs.push({ html: 'I am Star, the voice of RapStar Energy. I answer for the company, take contest entries, and bring stores in.' });
+  var t = liveTotals(state);
+  if (t) {
+    msgs.push({ text: 'Right now, live: ' + t.entries + ' artist entries, ' + t.fans + ' fans in the movement, ' + t.stores + ' stores, across ' + t.cities + ' cities. Every number comes off the public board, and you can check me on it any time.' });
+  } else {
+    msgs.push({ text: 'The live board is public and counting in the open, and I work straight off it.' });
+  }
+  msgs.push({ text: 'Tell me what you need. Prices, proof, stocking the drink, entering the contest, or a call with the team. I will handle it right here.' });
+  return msgs;
+}
+
+function matchIntent(text) {
+  var t = ' ' + String(text || '').toLowerCase() + ' ';
+  if (/(book|appointment|schedule|michelle|phone number|talk to a person|talk to someone|real person|speak to don|call don)/.test(t)) return 'book';
+  if (/(stock|carry|carries|distributor|distribute|wholesale|shelf|my store|our store|sell rapstar)/.test(t)) return 'store';
+  if (/(artist|enter|contest|audition|perform|rapper|rap star|sign up|compete|entry)/.test(t)) return 'artist';
+  if (/(proof|real|legit|scam|trust|believe|numbers|board|how many|stats|count)/.test(t)) return 'proof';
+  if (/(price|cost|much|buy|order|pack|drink|flavor|can)/.test(t)) return 'price';
+  return null;
+}
+
+function priceMessage(state) {
+  var a = state.agent;
+  if (a && a.products && a.products.length) {
+    var lead = a.products[0];
+    var parts = [];
+    lead.packs.forEach(function (p) { parts.push('$' + p.priceUSD + ' for the ' + p.size); });
+    var others = [];
+    a.products.slice(1).forEach(function (f) { others.push(f.flavor); });
+    return { html: lead.flavor + ' runs ' + parts.join(', ') + '. ' + others.join(' and ') + ' run the same prices. The one most people grab is the ' + lead.flavor + ' 12 Pack at $34. Order it straight from the RapStar store: <a href="' + lead.packs[1].url + '" target="_blank" rel="noopener">' + lead.flavor + ' 12 Pack</a>.' };
+  }
+  return { html: 'The drinks live in the RapStar store, three flavors, in 6, 12, and 24 packs. Open the store and pick your flavor: <a href="' + STORE_HOME + '" target="_blank" rel="noopener">rapstarenergy.net</a>.' };
+}
+
+function proofMessage(state) {
+  var t = liveTotals(state);
+  if (t) {
+    return { html: 'Here is the live count, pulled from the same board anyone in the world can open: <strong>' + t.entries + '</strong> artist entries, <strong>' + t.fans + '</strong> fans in the movement, <strong>' + t.stores + '</strong> stores, across <strong>' + t.cities + '</strong> cities. No screenshots, no claims. Watch it move yourself: <a href="' + BOARD_URL + '" target="_blank" rel="noopener">Open the live board</a>.' };
+  }
+  return { html: 'The proof is the board itself, counted from real entries and open to anyone: <a href="' + BOARD_URL + '" target="_blank" rel="noopener">Open the live board</a>.' };
+}
+
+function artistMessage() {
+  return { html: 'You enter by talking with me on the home page. I take your stage name, your city, and your links, and your entry lands on the live board with a score, ranked by city where everyone can see it. Start here: <a href="' + HOME_URL + '" target="_blank" rel="noopener">Talk to Star and enter</a>. Want to see who you are up against first? <a href="' + BOARD_URL + '" target="_blank" rel="noopener">Open the live board</a>.' };
+}
+
+function bookMessage() {
+  return { html: 'Call Michelle at <a href="' + BOOKING_TEL + '">' + BOOKING_PHONE + '</a>. She answers for the team, takes your name and what you need, and books you 20 minutes with Don himself. No forms to chase and no waiting on an email thread.' };
+}
+
+function fallbackMessage() {
+  return { text: 'I want to get you the right answer, so let me point you straight. I handle drink prices, the live proof, stocking RapStar in a store, entering the contest, and booking a call. Tap one below, or tell me in your own words.' };
+}
+
+/* The store door, walked through the chat. One question at a
+   time, the way Star takes it in conversation, and the answers
+   land in the same store inquiry the home page form sends. */
+var STORE_STEPS = {
+  name: { field: 'biz_name', ask: function () { return 'Good, let us get your store in. What is the name of your store?'; } },
+  city: { field: 'biz_location', ask: function (d) { return 'And what city is ' + escHtml(d.biz_name) + ' in?'; } },
+  contact: { field: 'biz_contact', ask: function () { return 'Who should the sales team talk to? Give me your name.'; } },
+  phone: { field: 'biz_phone', ask: function () { return 'What phone number reaches you best?'; } },
+  email: { field: 'biz_email', ask: function () { return 'Last one. What email should the confirmation and your reference go to?'; } },
+};
+var STORE_ORDER = ['name', 'city', 'contact', 'phone', 'email'];
+
+function storeStart(state) {
+  state.flow = 'store';
+  state.step = 'name';
+  state.draft = {};
+  return { messages: [{ text: 'Love it. Stores are how this movement grows, and case pricing comes from the sales team once they see your store.' }, { text: STORE_STEPS.name.ask(state.draft) }], chips: [], submit: null };
+}
+
+function storeStep(state, raw) {
+  var value = String(raw || '').trim();
+  if (/(^(stop|cancel|quit|never mind)$)/i.test(value)) {
+    state.flow = null; state.step = ''; state.draft = {};
+    return { messages: [{ text: 'No problem, I stopped that. Nothing was saved. What else can I do for you?' }], chips: CHIPS, submit: null };
+  }
+  var step = STORE_STEPS[state.step];
+  if (!step) { state.flow = null; return { messages: [fallbackMessage()], chips: CHIPS, submit: null }; }
+  if (!value) {
+    return { messages: [{ text: 'I still need that one. ' + step.ask(state.draft) }], chips: [], submit: null };
+  }
+  if (state.step === 'phone' && value.replace(/\D/g, '').length < 7) {
+    return { messages: [{ text: 'That phone number looks short. Give me the full number the team should call.' }], chips: [], submit: null };
+  }
+  if (state.step === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    return { messages: [{ text: 'That email does not read right. Type it once more and I will send everything in.' }], chips: [], submit: null };
+  }
+  state.draft[step.field] = value;
+  var idx = STORE_ORDER.indexOf(state.step);
+  if (idx < STORE_ORDER.length - 1) {
+    state.step = STORE_ORDER[idx + 1];
+    return { messages: [{ text: STORE_STEPS[state.step].ask(state.draft) }], chips: [], submit: null };
+  }
+  var d = state.draft;
+  var payload = {
+    type: 'biz',
+    biz_name: d.biz_name,
+    biz_location: d.biz_location,
+    biz_contact: d.biz_contact,
+    biz_phone: d.biz_phone,
+    biz_email: d.biz_email,
+    biz_need: 'Wants to stock RapStar',
+    biz_notes: 'Came in through the representative demonstration chat.',
+  };
+  state.flow = 'sending';
+  return { messages: [{ text: 'That is everything. Sending ' + d.biz_name + ' to the team now.' }], chips: [], submit: payload };
+}
+
+function submitOutcome(state, ok, ref, errText) {
+  var storeName = state.draft.biz_name || 'Your store';
+  state.flow = null; state.step = '';
+  if (ok) {
+    return { messages: [{ html: 'You are in. <strong>' + escHtml(storeName) + '</strong> is saved, and your reference is <strong>' + escHtml(ref || '') + '</strong>. The sales team reaches out at the contact info you gave, and a confirmation email is on its way to you. Anything else I can do?' }], chips: CHIPS };
+  }
+  return { messages: [{ text: 'The system did not take that one' + (errText ? ': ' + errText : '.') + ' Nothing you told me is lost on this page, and the store door on the home page takes the same inquiry. Want me to run it again, just say stock.' }], chips: CHIPS };
+}
+
+function respond(state, raw) {
+  if (state.flow === 'store') return storeStep(state, raw);
+  if (state.flow === 'sending') {
+    return { messages: [{ text: 'One second, that is still going in.' }], chips: [], submit: null };
+  }
+  var intent = matchIntent(raw);
+  if (intent === 'price') return { messages: [priceMessage(state)], chips: CHIPS, submit: null };
+  if (intent === 'proof') return { messages: [proofMessage(state)], chips: CHIPS, submit: null };
+  if (intent === 'artist') return { messages: [artistMessage()], chips: CHIPS, submit: null };
+  if (intent === 'book') return { messages: [bookMessage()], chips: CHIPS, submit: null };
+  if (intent === 'store') return storeStart(state);
+  return { messages: [fallbackMessage()], chips: CHIPS, submit: null };
+}
+/* CHAT LOGIC END */
+
+/* Page wiring: fetch the live doors, then paint what the logic
+   returns. */
+(function () {
+  var msgsEl = document.getElementById('msgs');
+  var chipsEl = document.getElementById('chips');
+  var form = document.getElementById('composer');
+  var input = document.getElementById('ask');
+  var sendBtn = document.getElementById('sendBtn');
+  var state = createChat(null, null);
+
+  function scrollDown() { msgsEl.scrollTop = msgsEl.scrollHeight; }
+  function addMsg(who, msg) {
+    var div = document.createElement('div');
+    div.className = 'msg ' + who;
+    if (msg.html) div.innerHTML = msg.html; else div.textContent = msg.text || '';
+    msgsEl.appendChild(div);
+    scrollDown();
+  }
+  function showChips(chips) {
+    chipsEl.innerHTML = '';
+    (chips || []).forEach(function (label) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = label;
+      b.addEventListener('click', function () { send(label); });
+      chipsEl.appendChild(b);
+    });
+  }
+  function paint(result) {
+    (result.messages || []).forEach(function (m) { addMsg('star', m); });
+    showChips(result.chips || []);
+  }
+  function send(text) {
+    var value = String(text || '').trim();
+    if (!value) return;
+    addMsg('me', { text: value });
+    input.value = '';
+    var result = respond(state, value);
+    paint(result);
+    if (result.submit) {
+      sendBtn.disabled = true;
+      input.disabled = true;
+      fetch('/api/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(result.submit),
+      }).then(function (r) {
+        return r.json().catch(function () { return { ok: false }; });
+      }).then(function (data) {
+        if (data && data.ok && data.ref) {
+          paint(submitOutcome(state, true, data.ref, ''));
+        } else {
+          paint(submitOutcome(state, false, '', (data && data.error) || ''));
+        }
+      }).catch(function () {
+        paint(submitOutcome(state, false, '', 'The connection dropped.'));
+      }).then(function () {
+        sendBtn.disabled = false;
+        input.disabled = false;
+        input.focus();
+      });
+    }
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
+
+  function getJson(url) {
+    return fetch(url, { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return null; });
+  }
+  Promise.all([getJson('/api/agent'), getJson('/api/board')]).then(function (res) {
+    state = createChat(res[0], res[1]);
+    greetingMessages(state).forEach(function (m) { addMsg('star', m); });
+    showChips(CHIPS);
+    input.focus();
+  });
+})();
+</script>
+</body>
+</html>
