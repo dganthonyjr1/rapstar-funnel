@@ -146,6 +146,14 @@
   .doors{margin:30px 0 0;background:linear-gradient(90deg,rgba(225,0,116,.16),rgba(143,0,255,.14));border:1px solid rgba(225,0,116,.4);border-radius:14px;padding:16px 18px;font-size:15px;}
   .doors strong{color:var(--gold);}
   .doors a{color:#fff;font-weight:900;}
+  /* share row */
+  .share-row{margin-top:26px;background:var(--panel);border:1px solid var(--plum);border-radius:14px;padding:16px 18px;}
+  .share-line{font-size:15px;color:#f2eefc;}
+  .share-line strong{color:var(--gold);}
+  .share-bar{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap;}
+  .share-url{flex:1;min-width:230px;background:var(--panel2);border:1px solid var(--plum);border-radius:10px;padding:11px 13px;font-size:14px;color:#fff;word-break:break-all;}
+  .share-btn{background:linear-gradient(135deg,var(--pink) 30%,var(--violet));color:#fff;border:none;font-weight:900;font-size:14px;padding:12px 18px;border-radius:10px;cursor:pointer;text-transform:uppercase;letter-spacing:.03em;flex:none;}
+  .share-msg{color:#37d67a;font-size:13.5px;margin-top:9px;min-height:18px;}
   /* footer */
   footer{margin-top:40px;text-align:center;color:#c9c2d9;font-size:13px;}
   footer img{width:54px;height:54px;object-fit:contain;margin-bottom:8px;}
@@ -187,6 +195,16 @@
       <p class="scorenote"><strong style="color:#fff;">Entry Score</strong> is built only from what the artist sent in: how complete the entry is, plus the follower reach they stated. No votes, no favorites, no made up numbers. <strong style="color:#fff;">Fan Backing</strong> counts the fans who drafted that artist onto their season roster with a can code, in the section right below. Fans are the scouts, so backing leads the ranking.</p>
     </div>
   </section>
+
+  <!-- SHARE THE BOARD -->
+  <div class="share-row">
+    <p class="share-line"><strong>Send this board to someone.</strong> It is live proof, updated as entries land, and anyone can check it any time.</p>
+    <div class="share-bar">
+      <span class="share-url" id="boardUrl">https://rapstar.suddenimpactagency.io/live</span>
+      <button type="button" class="share-btn" id="copyBoardBtn">Copy the address</button>
+    </div>
+    <p class="share-msg" id="copyBoardMsg"></p>
+  </div>
 
   <!-- 2B. THE SEASON: FANS ARE THE SCOUTS -->
   <section class="section" id="season">
@@ -639,6 +657,35 @@
       showConfirm(localRef, false);
     });
   });
+</script>
+<script>
+  // Share row: one tap copies the board address so a visitor can send
+  // the live board to anyone. Falls back to a manual copy helper on
+  // browsers without the clipboard call.
+  (function(){
+    var btn = document.getElementById('copyBoardBtn');
+    var urlEl = document.getElementById('boardUrl');
+    var msg = document.getElementById('copyBoardMsg');
+    if(!btn || !urlEl || !msg){ return; }
+    btn.addEventListener('click', function(){
+      var url = urlEl.textContent.replace(/\s+/g, '');
+      function done(){ msg.textContent = 'Copied. Whoever gets it sees this same board, live.'; }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch(err){ msg.textContent = 'Copy this address: ' + url; }
+        ta.remove();
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done, fallback);
+      } else { fallback(); }
+    });
+  })();
 </script>
 </body>
 </html>
