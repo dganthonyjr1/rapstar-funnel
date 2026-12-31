@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Drop, RapStar Energy Live Reveal</title>
+<meta name="description" content="One moment, every screen. When the clock hits zero, every phone watching the RapStar Energy drop sees the reveal at the same time. Built and run live by Sudden Impact Agency.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#000000; --ink:#090909; --panel:#181124; --panel2:#24102f; --plum:#4c1c35;
+    --pink:#e10074; --violet:#8f00ff;
+    --gold:#ffe431; --orange:#f95e20;
+    --white:#ffffff; --grey:#c9c2d9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--black);color:var(--white);font-family:'Segoe UI',Arial,Helvetica,sans-serif;line-height:1.45;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 56px;}
+  .topbar{display:flex;align-items:center;gap:12px;padding:16px 0 6px;}
+  .topbar img{width:44px;height:44px;object-fit:contain;}
+  .topbar .sample{font-size:12.5px;color:var(--grey);letter-spacing:.04em;text-transform:uppercase;}
+  .topbar .sample strong{color:var(--white);}
+  /* the stage */
+  .stage{text-align:center;padding:40px 18px 30px;margin:10px -18px 0;background:linear-gradient(115deg,#090909 0%,#181124 48%,#4c1c35 100%);border-radius:0 0 22px 22px;}
+  .kicker{display:inline-block;background:linear-gradient(135deg,var(--pink) 30%,var(--violet));color:#fff;font-weight:800;letter-spacing:.14em;font-size:12px;padding:6px 14px;border-radius:999px;text-transform:uppercase;}
+  h1{font-family:'Titan One',Impact,'Arial Black','Segoe UI',sans-serif;font-weight:400;font-size:clamp(38px,9.5vw,64px);line-height:1.02;letter-spacing:.01em;text-transform:uppercase;margin:18px 0 6px;}
+  h1 .g{background:linear-gradient(180deg,var(--gold),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  h1 .p{color:var(--pink);}
+  .plain{max-width:620px;margin:12px auto 0;color:#f2eefc;font-size:clamp(16px,4.4vw,19px);}
+  .plain strong{color:var(--gold);}
+  /* countdown */
+  .clock{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:620px;margin:26px auto 0;}
+  @media (max-width:560px){ .clock{grid-template-columns:repeat(2,1fr);} }
+  .cell{background:var(--panel2);border:1px solid var(--plum);border-radius:12px;padding:14px 8px;}
+  .cell .num{font-family:'Titan One',Impact,'Arial Black',sans-serif;font-size:clamp(34px,9vw,52px);color:var(--gold);line-height:1;}
+  .cell .lab{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-top:6px;}
+  .moment{color:var(--grey);font-size:14px;margin-top:16px;}
+  .moment strong{color:#fff;}
+  /* warm up totals */
+  .warm{max-width:620px;margin:26px auto 0;background:rgba(24,17,36,.72);border:1px solid var(--plum);border-radius:14px;padding:16px;}
+  .warm .wt{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);}
+  .warm .wnums{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:10px;font-size:16px;color:#f2eefc;}
+  .warm .wnums b{color:var(--gold);font-size:19px;}
+  .warm .wnote{color:var(--grey);font-size:12.5px;margin-top:10px;}
+  /* the reveal */
+  .reveal{display:none;}
+  body.revealed .countzone{display:none;}
+  body.revealed .reveal{display:block;}
+  body.revealed .stage{background:linear-gradient(135deg,var(--pink) 0%,var(--violet) 55%,var(--pink) 100%);background-size:220% 220%;animation:dropPulse 2.4s ease-in-out infinite;}
+  @keyframes dropPulse{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+  .reveal .big{font-family:'Titan One',Impact,'Arial Black',sans-serif;font-size:clamp(40px,10vw,72px);line-height:1.0;text-transform:uppercase;margin-top:8px;}
+  .reveal .names{margin:20px auto 0;max-width:560px;display:grid;gap:8px;}
+  .reveal .nrow{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:12px 16px;font-size:18px;font-weight:800;}
+  .reveal .nrow span{color:var(--gold);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;display:block;}
+  .reveal .counts{color:#fff;font-size:17px;margin-top:18px;}
+  .reveal .counts b{color:var(--gold);}
+  .doors{display:flex;gap:10px;flex-wrap:wrap;max-width:620px;margin:24px auto 4px;}
+  .doors a{flex:1;min-width:230px;text-align:center;color:#fff;font-weight:900;text-decoration:none;padding:16px;border-radius:12px;text-transform:uppercase;letter-spacing:.03em;font-size:16px;background:var(--ink);border:2px solid var(--gold);}
+  .doors a.first{background:linear-gradient(135deg,var(--gold) 30%,var(--orange));color:#090909;border-color:transparent;}
+  footer{margin-top:40px;text-align:center;color:var(--grey);font-size:13px;}
+  footer img{width:54px;height:54px;object-fit:contain;margin-bottom:8px;}
+  footer .live-line{color:#f2eefc;font-size:15px;font-weight:800;}
+  footer a{color:var(--gold);font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <img src="sia-logo-main.png" alt="Sudden Impact Agency logo">
+    <div class="sample">Working sample built for <strong>RapStar Energy</strong> by <strong>Sudden Impact Agency</strong></div>
+  </div>
+
+  <section class="stage">
+    <span class="kicker">The Drop</span>
+    <h1>One moment.<br><span class="p">Every</span> <span class="g">screen.</span></h1>
+    <p class="plain">This page runs on one clock, and the clock reads the same on every phone. <strong>When the clock hits zero, every phone watching sees the reveal at the same time.</strong> No early peeks. No late arrivals. Keep this page open and be in the room when it lands.</p>
+
+    <div class="countzone" id="countZone">
+      <div class="clock">
+        <div class="cell"><div class="num" id="cdDays">0</div><div class="lab">Days</div></div>
+        <div class="cell"><div class="num" id="cdHours">0</div><div class="lab">Hours</div></div>
+        <div class="cell"><div class="num" id="cdMinutes">0</div><div class="lab">Minutes</div></div>
+        <div class="cell"><div class="num" id="cdSeconds">0</div><div class="lab">Seconds</div></div>
+      </div>
+      <p class="moment" id="momentLine">Reading the clock…</p>
+
+      <div class="warm">
+        <div class="wt">The board right now, warming up</div>
+        <div class="wnums" id="warmNums"><span>Loading the live numbers…</span></div>
+        <p class="wnote">Real entries, counted live off the public board. When the clock hits zero, the newest names on that board are the reveal.</p>
+      </div>
+    </div>
+
+    <div class="reveal" id="revealZone" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    <img src="sia-logo-main.png" alt="Sudden Impact Agency logo">
+    <div class="live-line">Running live now by Sudden Impact Agency.</div>
+    <div style="margin-top:6px;">The board: <a href="/live">watch it move here</a>. This is a working sample built for RapStar Energy, not an official RapStar Energy website.</div>
+  </footer>
+
+</div>
+
+<script>
+/* DROP LOGIC START */
+/* Pure logic for the drop. No page elements are touched in this
+   section, so the clock, the warm up numbers, and the reveal can
+   be walked and proven on their own. The wiring at the bottom of
+   this script feeds it the address, the time, and the live board,
+   then paints what it returns. Every phone resolves the same
+   target moment, so every screen fires together. */
+
+var EASTERN = 'America/New_York';
+var HOME_URL = 'https://rapstar.suddenimpactagency.io/';
+var BOARD_URL = 'https://rapstar.suddenimpactagency.io/live';
+
+function escHtml(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+/* The moment can ride in the address, as ?at= followed by a UTC
+   time in ISO form. Anything unreadable falls back to the house
+   moment, the next Saturday at 8 in the evening Eastern. */
+function parseAtParam(search) {
+  var m = String(search || '').match(/[?&]at=([^&]+)/);
+  if (!m) return null;
+  var ms = Date.parse(decodeURIComponent(m[1]));
+  return isNaN(ms) ? null : ms;
+}
+
+function easternParts(ms) {
+  var parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: EASTERN, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+  }).formatToParts(new Date(ms));
+  var out = {};
+  parts.forEach(function (p) { out[p.type] = p.value; });
+  return {
+    year: +out.year, month: +out.month, day: +out.day,
+    hour: (+out.hour) % 24, minute: +out.minute, second: +out.second
+  };
+}
+
+/* How far Eastern wall time sits ahead of UTC at a given instant,
+   in milliseconds. Reading it twice settles the answer across a
+   clock change weekend. */
+function easternOffsetMs(ms) {
+  var p = easternParts(ms);
+  var asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+  return asUtc - Math.floor(ms / 1000) * 1000;
+}
+
+/* The UTC instant of an Eastern wall clock reading. */
+function easternToUtc(year, month, day, hour, minute, second) {
+  var guess = Date.UTC(year, month - 1, day, hour, minute, second || 0);
+  var utc = guess - easternOffsetMs(guess);
+  return guess - easternOffsetMs(utc);
+}
+
+/* The house moment: the next Saturday at 8 in the evening Eastern.
+   A Saturday evening still ahead counts. Once it passes, the
+   clock aims at the Saturday after. */
+function defaultTarget(nowMs) {
+  var p = easternParts(nowMs);
+  var dow = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay();
+  var ahead = (6 - dow + 7) % 7;
+  for (var extra = 0; extra <= 7; extra += 7) {
+    var d = new Date(Date.UTC(p.year, p.month - 1, p.day + ahead + extra));
+    var target = easternToUtc(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), 20, 0, 0);
+    if (target > nowMs) return target;
+  }
+  return nowMs;
+}
+
+function resolveTarget(search, nowMs) {
+  var at = parseAtParam(search);
+  return at != null ? at : defaultTarget(nowMs);
+}
+
+function countdownParts(targetMs, nowMs) {
+  var diff = targetMs - nowMs;
+  if (diff <= 0) {
+    return { done: true, totalSeconds: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
+  }
+  var totalSeconds = Math.round(diff / 1000);
+  return {
+    done: false,
+    totalSeconds: totalSeconds,
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor((totalSeconds % 86400) / 3600),
+    minutes: Math.floor((totalSeconds % 3600) / 60),
+    seconds: totalSeconds % 60
+  };
+}
+
+function totalsOf(board) {
+  var t = (board && board.totals) || {};
+  return {
+    entries: t.entries != null ? t.entries : 0,
+    fans: t.fans != null ? t.fans : 0,
+    stores: t.stores != null ? t.stores : 0,
+    cities: t.cities != null ? t.cities : 0
+  };
+}
+
+function flattenArtists(board) {
+  var out = [];
+  ((board && board.cities) || []).forEach(function (group) {
+    (group.entries || []).forEach(function (e) { out.push(e); });
+  });
+  return out;
+}
+
+/* The reveal is the board itself at the moment the clock lands:
+   the newest names on it, and the counts at that second. */
+function revealModel(board) {
+  var artists = flattenArtists(board);
+  return {
+    names: artists.slice(0, 3).map(function (e) { return { stageName: e.stageName, city: e.city }; }),
+    totals: totalsOf(board),
+    artistCount: artists.length
+  };
+}
+
+function renderWarmHtml(board) {
+  var t = totalsOf(board);
+  return '<span><b>' + t.entries + '</b> artist entries</span>'
+    + '<span><b>' + t.fans + '</b> fans joined</span>'
+    + '<span><b>' + t.stores + '</b> stores inquiring</span>'
+    + '<span><b>' + t.cities + '</b> cities competing</span>';
+}
+
+function renderRevealHtml(board) {
+  var m = revealModel(board);
+  var t = m.totals;
+  var html = '<div class="big">The board is live</div>';
+  if (m.names.length) {
+    html += '<div class="names">';
+    m.names.forEach(function (n) {
+      html += '<div class="nrow"><span>Newest on the board</span>' + escHtml(n.stageName) + ', ' + escHtml(n.city) + '</div>';
+    });
+    html += '</div>';
+  } else {
+    html += '<p class="counts">The board just opened. The first names land the moment they save.</p>';
+  }
+  html += '<p class="counts">Right now: <b>' + t.entries + '</b> artist entries, <b>' + t.fans + '</b> fans, <b>' + t.stores + '</b> stores, across <b>' + t.cities + '</b> cities.</p>';
+  html += '<div class="doors">'
+    + '<a class="first" href="' + HOME_URL + '">Enter through Star</a>'
+    + '<a href="' + BOARD_URL + '">Watch the live board</a>'
+    + '</div>';
+  return html;
+}
+
+function momentLine(targetMs) {
+  var when = new Intl.DateTimeFormat('en-US', {
+    timeZone: EASTERN, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
+    hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+  }).format(new Date(targetMs));
+  return 'The moment lands <strong>' + escHtml(when) + '</strong>. Every phone on this page fires at that same second.';
+}
+/* DROP LOGIC END */
+
+/* Page wiring: resolve the one target, tick toward it, keep the
+   warm up numbers fresh off the board, and fire the reveal the
+   second the clock lands. */
+(function () {
+  var target = resolveTarget(window.location.search, Date.now());
+  var revealed = false;
+
+  var daysEl = document.getElementById('cdDays');
+  var hoursEl = document.getElementById('cdHours');
+  var minutesEl = document.getElementById('cdMinutes');
+  var secondsEl = document.getElementById('cdSeconds');
+  var warmEl = document.getElementById('warmNums');
+  var revealEl = document.getElementById('revealZone');
+  document.getElementById('momentLine').innerHTML = momentLine(target);
+
+  function getBoard() {
+    return fetch('/api/board', { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return null; });
+  }
+
+  function warmUp() {
+    if (revealed) return;
+    getBoard().then(function (board) {
+      if (board && !revealed) warmEl.innerHTML = renderWarmHtml(board);
+    });
+  }
+
+  function fireReveal() {
+    if (revealed) return;
+    revealed = true;
+    document.body.classList.add('revealed');
+    getBoard().then(function (board) {
+      revealEl.innerHTML = renderRevealHtml(board);
+    });
+  }
+
+  function tick() {
+    var parts = countdownParts(target, Date.now());
+    if (parts.done) { fireReveal(); return; }
+    daysEl.textContent = parts.days;
+    hoursEl.textContent = parts.hours;
+    minutesEl.textContent = parts.minutes;
+    secondsEl.textContent = parts.seconds;
+    setTimeout(tick, 250);
+  }
+
+  warmUp();
+  setInterval(warmUp, 30000);
+  tick();
+})();
+</script>
+</body>
+</html>
