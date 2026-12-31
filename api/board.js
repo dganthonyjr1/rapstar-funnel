@@ -9,7 +9,15 @@
  *
  *   { ok, updatedAt,
  *     totals: { entries, fans, stores, cities },
- *     cities: [ { city, entries: [ { stageName, city, score } ] } ] }
+ *     cities: [ { city, entries: [ { stageName, city, score, backing } ] } ] }
+ *
+ * Fan backing: fans draft artists onto a season roster with a can
+ * code, saved by the same writer as a "Season draft". The board
+ * counts those picks per artist and carries the count on the entry
+ * as "backing". Inside a city, artists rank by backing first, then
+ * by Entry Score. A draft note never puts the fan's name, email, or
+ * phone on the board. Only the picked stage names are read out of
+ * it, and nothing else about the fan leaves through this endpoint.
  *
  * Only the live window counts. The writer tags every save from
  * go-live onward with "rapstar-live"; this endpoint reads ONLY
@@ -34,7 +42,8 @@
  *
  * The board groups artist entries by city: the five Takeover
  * cities first (Atlanta, Macon, Savannah, Augusta, Columbus),
- * then "Everywhere else". Inside a city, higher scores rank first.
+ * then "Everywhere else". Inside a city, fan backing ranks first
+ * and higher Entry Scores break the tie.
  *
  * Credentials come from environment variables ONLY — never hardcode
  * a key (the same two variables the intake writer uses):
@@ -181,6 +190,9 @@ async function buildBoard(token, locationId) {
   const groups = {};
   payload.cities.forEach(function (g) { groups[g.city] = g; });
   const distinctCities = {};
+  // Season draft picks, counted per artist stage name (lowercased)
+  // while the notes stream past, then laid onto the entries below.
+  const backing = {};
 
   // Each live contact's intake note carries its door and detail.
   await Promise.all(liveContacts.map(async function (contact) {
@@ -208,10 +220,18 @@ async function buildBoard(token, locationId) {
         stageName: stageName,
         city: cityRaw || groupName,
         score: entryScore(fields),
+        backing: 0,
       });
       const cityKey = cityRaw.split(',')[0].trim().toLowerCase();
       if (cityKey) distinctCities[cityKey] = true;
       payload.totals.entries += 1;
+    } else if (typeLine.indexOf('Season draft') === 0) {
+      // Count this fan's picks as backing. Only the picked stage
+      // names are read; the fan's own detail stays off the board.
+      String(fields['Drafted artists'] || '').split('|').forEach(function (p) {
+        const key = p.trim().toLowerCase();
+        if (key && key !== '-') backing[key] = (backing[key] || 0) + 1;
+      });
     } else if (typeLine.indexOf('Movement signup') === 0) {
       payload.totals.fans += 1;
     } else if (typeLine.indexOf('Store / distributor inquiry') === 0) {
@@ -219,8 +239,14 @@ async function buildBoard(token, locationId) {
     }
   }));
 
+  // Lay the backing counts onto the entries now that every note
+  // has been read, then rank: fans lead, Entry Score breaks ties.
   payload.cities.forEach(function (g) {
+    g.entries.forEach(function (e) {
+      e.backing = backing[e.stageName.trim().toLowerCase()] || 0;
+    });
     g.entries.sort(function (a, b) {
+      if (b.backing !== a.backing) return b.backing - a.backing;
       if (b.score !== a.score) return b.score - a.score;
       return a.stageName.localeCompare(b.stageName);
     });
