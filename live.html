@@ -159,6 +159,11 @@
   .share-url{flex:1;min-width:230px;background:var(--panel2);border:1px solid var(--plum);border-radius:10px;padding:11px 13px;font-size:14px;color:#fff;word-break:break-all;}
   .share-btn{background:linear-gradient(135deg,var(--pink) 30%,var(--violet));color:#fff;border:none;font-weight:900;font-size:14px;padding:12px 18px;border-radius:10px;cursor:pointer;text-transform:uppercase;letter-spacing:.03em;flex:none;}
   .share-msg{color:#37d67a;font-size:13.5px;margin-top:9px;min-height:18px;}
+  /* proof wall */
+  .pw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px;}
+  @media (max-width:640px){ .pw-grid{grid-template-columns:1fr;} }
+  .pw-name{background:var(--panel);border:1px solid var(--plum);border-radius:12px;padding:14px 16px;font-weight:800;font-size:15.5px;display:flex;align-items:center;gap:10px;}
+  .pw-name .ck{color:#37d67a;font-weight:900;flex:none;}
   /* footer */
   footer{margin-top:40px;text-align:center;color:#c9c2d9;font-size:13px;}
   footer img{width:54px;height:54px;object-fit:contain;margin-bottom:8px;}
@@ -434,6 +439,24 @@
 
   <!-- 8. STORE DOOR -->
   <div class="doors"><strong>Own a store? Stock RapStar.</strong> Your inquiry lands with the sales team with your city and your expected volume on it, and every real inquiry gets an answer. <a href="/#form">Open the store door →</a></div>
+
+  <!-- 9. PROOF WALL -->
+  <section class="section" id="proof">
+    <h2>Built by the team <span>these names</span> already trust</h2>
+    <p class="sp">The roster already running on systems built by Sudden Impact Agency. The names are the proof, and the work behind each one is the reason this page exists.</p>
+    <div class="pw-grid">
+      <div class="pw-name"><span class="ck">✓</span><span>Q&amp;Q Transportation</span></div>
+      <div class="pw-name"><span class="ck">✓</span><span>A.L.F.A. Angel Legal Funding Advances</span></div>
+      <div class="pw-name"><span class="ck">✓</span><span>Blessings Entertainment</span></div>
+      <div class="pw-name"><span class="ck">✓</span><span>Hit Nation Empire</span></div>
+      <div class="pw-name"><span class="ck">✓</span><span>Kim Friedman Real Estate under the Barbara Corcoran brand</span></div>
+      <div class="pw-name"><span class="ck">✓</span><span>DJLo</span></div>
+      <div class="pw-name"><span class="ck">✓</span><span>JobBidder</span></div>
+      <div class="pw-name"><span class="ck">✓</span><span>ImpactEm</span></div>
+      <div class="pw-name"><span class="ck">✓</span><span>Gentle Transitions Vet</span></div>
+      <div class="pw-name"><span class="ck">✓</span><span>the Wildwood Chamber of Commerce and the NJ Tourism Board</span></div>
+    </div>
+  </section>
 
   <footer>
     <img src="sia-logo-main.png" alt="Sudden Impact Agency logo">

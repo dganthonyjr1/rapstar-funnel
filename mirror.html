@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walk Your Company Twice, The Mirror, RapStar Energy (Working Sample)</title>
+<meta name="description" content="Working sample built for RapStar Energy by Sudden Impact Agency. The Mirror: walk RapStar the way a fan, an artist, and a store meet it today, then walk the same doors running. Every problem on this page was verified on rapstarenergy.net on December 31, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* RapStar Energy's own palette, pulled from rapstarenergy.net theme CSS 2026-12-30 */
+    --black:#000000; --ink:#090909; --panel:#181124; --panel2:#24102f; --plum:#4c1c35;
+    --pink:#e10074; --violet:#8f00ff; --purple:#8318cd;
+    --gold:#ffe431; --orange:#f95e20; --gold2:#f2a23f;
+    --white:#ffffff; --grey:#808080; --soft:#c9c2d9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black);color:var(--white);font-family:'Segoe UI',Arial,Helvetica,sans-serif;line-height:1.45;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 56px;}
+  /* top bar */
+  .topbar{display:flex;align-items:center;gap:12px;padding:16px 0 6px;}
+  .topbar img{width:44px;height:44px;object-fit:contain;}
+  .topbar .sample{font-size:12.5px;color:var(--soft);letter-spacing:.04em;text-transform:uppercase;}
+  .topbar .sample strong{color:var(--white);}
+  /* hero */
+  .hero{text-align:center;padding:26px 0 8px;}
+  .kicker{display:inline-block;background:linear-gradient(135deg,var(--pink) 30%,var(--violet));color:#fff;font-weight:800;letter-spacing:.14em;font-size:12px;padding:6px 14px;border-radius:999px;text-transform:uppercase;}
+  h1{font-family:'Titan One',Impact,'Arial Black','Segoe UI',sans-serif;font-weight:400;font-size:clamp(40px,10vw,76px);line-height:.98;letter-spacing:.01em;text-transform:uppercase;margin:18px 0 6px;}
+  h1 .g{background:linear-gradient(180deg,var(--gold),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  h1 .p{color:var(--pink);}
+  .sub{max-width:640px;margin:10px auto 0;color:#f2eefc;font-size:clamp(16px,4.4vw,19px);}
+  .sub strong{color:var(--gold);}
+  /* live pulse */
+  .pulse{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:24px 0 4px;}
+  .stat{background:var(--panel2);border:1px solid var(--plum);border-radius:12px;padding:12px 10px;text-align:center;}
+  .stat .num{font-family:'Titan One',Impact,'Arial Black',sans-serif;font-size:30px;color:var(--gold);line-height:1;}
+  .stat .lbl{font-size:11.5px;color:var(--soft);letter-spacing:.05em;text-transform:uppercase;margin-top:5px;}
+  .live-line{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;color:var(--soft);font-size:13px;}
+  .dot{width:11px;height:11px;border-radius:50%;background:#37d67a;box-shadow:0 0 10px #37d67a;flex:none;animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .live-line strong{color:#37d67a;letter-spacing:.12em;}
+  /* section shells */
+  .card{background:var(--panel);border-radius:18px;padding:22px 18px;margin-top:30px;border:1px solid var(--plum);}
+  .card h2{font-family:'Titan One',Impact,'Arial Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,6vw,34px);letter-spacing:.02em;}
+  .card h2 span{color:var(--pink);}
+  .card .cp{color:var(--soft);font-size:14.5px;margin:6px 0 16px;}
+  /* the five stops */
+  .stop{margin-top:34px;}
+  .stop-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+  .stop-num{font-family:'Titan One',Impact,'Arial Black',sans-serif;font-size:30px;color:#090909;background:linear-gradient(135deg,var(--gold) 30%,var(--orange));border-radius:10px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .stop-head .st{font-family:'Titan One',Impact,'Arial Black',sans-serif;text-transform:uppercase;font-size:clamp(22px,5.4vw,30px);letter-spacing:.02em;line-height:1.05;}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--plum);border-radius:12px;overflow:hidden;}
+  @media (max-width:640px){ .pair{grid-template-columns:1fr;} }
+  .pair .way{padding:15px 16px;font-size:14.5px;}
+  .pair .his{background:#171114;color:#d8d8d8;}
+  .pair .run{background:var(--panel2);color:#f2eefc;}
+  .pair .tag{display:block;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;}
+  .pair .his .tag{color:#e58bb4;}
+  .pair .run .tag{color:var(--gold);}
+  .pair .quote{font-size:15px;line-height:1.5;}
+  .pair .cost{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px;color:#f0c9c9;}
+  .pair .cost b{color:#fff;}
+  .seelink{display:inline-block;margin-top:12px;color:var(--gold);font-weight:800;font-size:13.5px;text-decoration:none;border-bottom:1px solid rgba(255,228,49,.5);padding-bottom:1px;}
+  .seelink:hover{border-bottom-color:var(--gold);}
+  .doorbtn{display:inline-block;margin-top:12px;background:linear-gradient(135deg,var(--pink) 30%,var(--violet));color:#fff;font-weight:900;text-decoration:none;padding:11px 18px;border-radius:10px;font-size:14px;text-transform:uppercase;letter-spacing:.03em;}
+  .arrow{display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Titan One',Impact,'Arial Black',sans-serif;font-size:22px;padding:2px 0;}
+  @media (min-width:641px){ .arrow{display:none;} }
+  /* board summary */
+  .citygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;}
+  @media (max-width:640px){ .citygrid{grid-template-columns:repeat(2,1fr);} }
+  .citycount{background:var(--panel2);border:1px solid var(--plum);border-radius:12px;padding:12px 10px;text-align:center;}
+  .citycount .n{font-family:'Titan One',Impact,'Arial Black',sans-serif;font-size:28px;color:var(--gold);line-height:1;}
+  .citycount .c{font-size:12px;color:var(--soft);letter-spacing:.05em;text-transform:uppercase;margin-top:5px;}
+  .board-note{color:var(--soft);font-size:12.5px;margin-top:16px;text-align:center;}
+  /* agent */
+  .agent-card{background:var(--panel);border:2px solid var(--pink);border-radius:18px;padding:14px;margin:30px 0 6px;box-shadow:0 0 0 4px rgba(143,0,255,.16), 0 18px 40px rgba(0,0,0,.55);}
+  .agent-head{display:flex;align-items:center;gap:10px;padding:2px 4px 12px;}
+  .agent-head .t{font-weight:800;font-size:17px;}
+  .agent-head .s{color:var(--soft);font-size:13px;}
+  anam-agent{display:block;width:100%;max-width:780px;margin:0 auto;aspect-ratio:3/2;height:auto;border-radius:12px;overflow:hidden;background:#000;}
+  .warm-note{max-width:780px;margin:0 auto 12px;background:var(--panel2);border:1px solid var(--plum);border-radius:10px;padding:9px 12px;text-align:center;color:#f2eefc;font-size:14px;}
+  .agent-controls{text-align:center;margin-top:12px;}
+  .end-btn{background:transparent;color:#fff;border:2px solid #d20000;font-weight:800;font-size:14.5px;padding:11px 22px;border-radius:10px;cursor:pointer;text-transform:uppercase;letter-spacing:.03em;}
+  .end-btn:active{transform:scale(.99);}
+  .end-hint{color:var(--soft);font-size:14px;margin-top:8px;}
+  .ended-box{max-width:780px;margin:12px auto 0;background:var(--panel2);border:1px solid var(--plum);border-radius:12px;padding:18px;text-align:center;}
+  .ended-box p{font-size:15px;color:#f2eefc;margin-bottom:12px;}
+  .again-btn{background:linear-gradient(135deg,var(--pink) 30%,var(--violet));color:#fff;border:none;font-weight:900;font-size:15px;padding:12px 20px;border-radius:10px;cursor:pointer;text-transform:uppercase;letter-spacing:.03em;}
+  .agent-note{text-align:center;color:var(--soft);font-size:13px;margin-top:10px;}
+  .agent-note strong{color:#fff;}
+  /* value / why / when */
+  .vlist{list-style:none;margin-top:6px;}
+  .vlist li{padding:9px 2px;border-bottom:1px solid rgba(76,28,53,.55);font-size:15.5px;display:flex;gap:10px;align-items:flex-start;}
+  .vlist li:last-child{border-bottom:none;}
+  .vlist .ck{color:var(--gold);font-weight:900;flex:none;}
+  .vblock{margin-top:20px;}
+  .vblock h3{font-family:'Titan One',Impact,'Arial Black',sans-serif;text-transform:uppercase;font-size:21px;letter-spacing:.02em;color:var(--gold);}
+  .vblock p{color:#f2eefc;font-size:15px;margin-top:5px;}
+  .callbtn{display:inline-block;margin-top:14px;background:linear-gradient(135deg,var(--pink) 30%,var(--violet));color:#fff;font-weight:900;text-decoration:none;padding:14px 24px;border-radius:12px;font-size:17px;text-transform:uppercase;letter-spacing:.03em;}
+  /* footer */
+  footer{margin-top:40px;text-align:center;color:var(--soft);font-size:13px;}
+  footer img{width:54px;height:54px;object-fit:contain;margin-bottom:8px;}
+  footer .run{color:#f2eefc;font-size:15px;font-weight:800;}
+  footer .call{color:#f2eefc;font-size:14px;margin-top:6px;}
+  footer .call a{color:var(--gold);font-weight:800;text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <img src="sia-logo-main.png" alt="Sudden Impact Agency logo">
+    <div class="sample">Working sample built for <strong>RapStar Energy</strong> by <strong>Sudden Impact Agency</strong></div>
+  </div>
+
+  <!-- 1. TOP -->
+  <section class="hero">
+    <span class="kicker">The Mirror · RapStar Energy</span>
+    <h1>Walk your company <span class="p">twice.</span></h1>
+    <p class="sub">First the way a fan, an artist, and a store meet RapStar today. Then the same walk, <strong>running</strong>. Every problem below was checked on rapstarenergy.net itself on December 31, 2026, each stop links to the real page, so you can see it on your own site before you take our word for any of it.</p>
+  </section>
+
+  <div class="pulse">
+    <div class="stat"><div class="num" id="stEntries">0</div><div class="lbl">Entries in</div></div>
+    <div class="stat"><div class="num" id="stFans">0</div><div class="lbl">Fans captured</div></div>
+    <div class="stat"><div class="num" id="stStores">0</div><div class="lbl">Stores asking</div></div>
+  </div>
+  <div class="live-line"><span class="dot"></span><span><strong>LIVE</strong> · this page reads the real board · <span id="updatedAt">reading the board…</span></span></div>
+
+  <!-- 2. THE FIVE STOPS -->
+
+  <div class="stop">
+    <div class="stop-head"><div class="stop-num">1</div><div class="st">A fan scans the movement code</div></div>
+    <div class="pair">
+      <div class="way his">
+        <span class="tag">His way, today</span>
+        <p class="quote">The banners say SCAN TO JOIN THE MOVEMENT, and the scan points at rapstarenergy.net. The page it lands on is a store: shop, ingredients, gallery. There is no movement signup anywhere on it. A fan scans to join and gets a shopping page.</p>
+        <p class="cost"><b>The cost:</b> every banner RapStar prints spends money teaching people to scan, then pays the scan off with a store. No name, no phone, no city is ever captured, so the movement cannot call its own people back.</p>
+        <a class="seelink" href="https://rapstarenergy.net/" target="_blank" rel="noopener">See it on your own site</a>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="way run">
+        <span class="tag">It running</span>
+        <p class="quote">The scan lands on a join door that takes the fan's name, phone, email, and city, on file in the team's system and confirmed by email in about a minute. The next city announcement reaches that fan instead of passing them by.</p>
+        <a class="doorbtn" href="/#form">Walk through the fan door</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stop">
+    <div class="stop-head"><div class="stop-num">2</div><div class="st">An artist looks for the contest door</div></div>
+    <div class="pair">
+      <div class="way his">
+        <span class="tag">His way, today</span>
+        <p class="quote">WHO'S AMERICA'S NEXT RAP STAR was announced on December 5, 2026: “One Mic. One Stage. One Dream.” Then nothing. No way to enter, no deadline, no rules, no prize, and no contest page anywhere on the website. The biggest news the company owns has no door on it.</p>
+        <p class="cost"><b>The cost:</b> the strongest artist magnet RapStar has builds heat with nowhere for it to land, and every artist who wanted in forgot about it by the next morning.</p>
+        <a class="seelink" href="https://www.instagram.com/rapstarenergydrink/" target="_blank" rel="noopener">See it on your own site</a>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="way run">
+        <span class="tag">It running</span>
+        <p class="quote">The artist talks to Star or sends the form, gets scored on what they submitted, and appears on the live board by city, with a reference number in hand and a confirmation by email in about a minute.</p>
+        <a class="doorbtn" href="/live">See the live board</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stop">
+    <div class="stop-head"><div class="stop-num">3</div><div class="st">A store wants to stock RapStar</div></div>
+    <div class="pair">
+      <div class="way his">
+        <span class="tag">His way, today</span>
+        <p class="quote">The page named Wholesale is not a wholesale page. It is a copy of an artist fan page, with a ticket block for an event dated May 3, 2025 shown as if it were still coming. No pricing, no minimums, no form. The whole trade road is two email addresses in the FAQ and a personal Gmail buried in a blog post.</p>
+        <p class="cost"><b>The cost:</b> the one buyer carrying real money lands on a fan page for a past concert, and store interest, which fades in about a day, dies in an inbox nobody works.</p>
+        <a class="seelink" href="https://rapstarenergy.net/pages/wholesale-purchase" target="_blank" rel="noopener">See it on your own site</a>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="way run">
+        <span class="tag">It running</span>
+        <p class="quote">The store door takes the business, the city, the contact, and what the store needs, and files it in the team's system with a reference number, ready for a sales conversation instead of lost in a mailbox.</p>
+        <a class="doorbtn" href="/#form">Walk through the store door</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stop">
+    <div class="stop-head"><div class="stop-num">4</div><div class="st">A fan taps the invitation at the top of the page</div></div>
+    <div class="pair">
+      <div class="way his">
+        <span class="tag">His way, today</span>
+        <p class="quote">Every page of the store carries a bar that says “Join the RapStar Nation &amp; Unlock Exclusive Access!” It is the loudest invitation the company owns. The link behind it points at the editing screen for their form, so a fan who taps it lands on a sign in wall and can go no further.</p>
+        <p class="cost"><b>The cost:</b> the one invitation shown on every page fails every person who accepts it. The fan tried, hit a wall, and learned the movement is closed.</p>
+        <a class="seelink" href="https://rapstarenergy.net/" target="_blank" rel="noopener">See it on your own site</a>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="way run">
+        <span class="tag">It running</span>
+        <p class="quote">The join door takes the whole signup in one talk or one form, name, phone, email, and city, with a reference number in hand and a confirmation by email in about a minute. No wall, no second try.</p>
+        <a class="doorbtn" href="/#form">Walk through the fan door</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stop">
+    <div class="stop-head"><div class="stop-num">5</div><div class="st">A customer needs an answer</div></div>
+    <div class="pair">
+      <div class="way his">
+        <span class="tag">His way, today</span>
+        <p class="quote">The Contact page offers no way to contact them. No form. No email address. No phone number. An ingredient ticker, a slogan, and one button, and that button, Join Events, lands on a page that returns 404. A visitor who wants to reach RapStar from the Contact page cannot.</p>
+        <p class="cost"><b>The cost:</b> every inquiry that starts at the most obvious page dies there: press, stores, artists, and customers with a problem all hit the same wall.</p>
+        <a class="seelink" href="https://rapstarenergy.net/pages/contact" target="_blank" rel="noopener">See it on your own site</a>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="way run">
+        <span class="tag">It running</span>
+        <p class="quote">Star answers on the page in seconds, day or night, and takes the whole intake in one conversation, who you are, what you need, and how to reach you. Nothing waits on an inbox. She is standing right below this stop.</p>
+        <a class="doorbtn" href="#star">Ask Star</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. THE BOARD, LIVE -->
+  <section class="card" id="boardCard">
+    <h2>The board, <span>live</span></h2>
+    <p class="cp">Contest entries by city, read from the real board right now. This is not a screenshot, the numbers below refresh on their own, and the door into the full board is open.</p>
+    <div class="citygrid" id="cityCounts">
+      <div class="citycount"><div class="n">0</div><div class="c">Atlanta</div></div>
+      <div class="citycount"><div class="n">0</div><div class="c">Macon</div></div>
+      <div class="citycount"><div class="n">0</div><div class="c">Savannah</div></div>
+      <div class="citycount"><div class="n">0</div><div class="c">Augusta</div></div>
+      <div class="citycount"><div class="n">0</div><div class="c">Columbus</div></div>
+    </div>
+    <p style="text-align:center;margin-top:18px;"><a class="doorbtn" href="/live">Open the full live board</a></p>
+    <p class="board-note">Only a stage name and a city ever show on the board. Phone numbers and emails stay in the team's system, never on a public page.</p>
+  </section>
+
+  <!-- 4. STAR -->
+  <section class="agent-card" id="star">
+    <div class="agent-head">
+      <span class="dot"></span>
+      <div>
+        <div class="t">Do not take our word for any of this. Ask her.</div>
+        <div class="s">Star is live. Tap her and talk, voice or type. Fan, artist, or store, she takes the whole intake.</div>
+      </div>
+    </div>
+    <p class="warm-note">Give her a few seconds to warm up. On some connections her voice and picture can run a step apart. She settles in as you talk.</p>
+    <p class="warm-note">She wraps up at 12 minutes, so no conversation runs away from you.</p>
+    <anam-agent id="anamAgentEl" agent-id="76ecda36-9210-4fbf-a0f1-2e61152f7aba" layout="inline"></anam-agent>
+    <div class="agent-controls" id="agentControls">
+      <button type="button" class="end-btn" id="endAgentBtn">End conversation</button>
+      <p class="end-hint">Tap end when you are done and she stops right away. Nothing keeps running.</p>
+    </div>
+    <div class="ended-box" id="agentEnded" style="display:none;">
+      <p>Conversation ended. Thanks for talking with Star.</p>
+      <button type="button" class="again-btn" id="againAgentBtn">Talk to Star again</button>
+    </div>
+    <p class="agent-note">She is the same host running the doors on this funnel, <strong>not a recording, not a mockup</strong>.</p>
+  </section>
+
+  <!-- 5. CLOSE -->
+  <section class="card">
+    <h2>What is already <span>running</span></h2>
+    <ul class="vlist">
+      <li><span class="ck">▸</span><span>Every movement scan captured, a name on file instead of a store page.</span></li>
+      <li><span class="ck">▸</span><span>Contest entries scored and ranked on a live board, instead of heat with no door.</span></li>
+      <li><span class="ck">▸</span><span>Fans and stores answered in seconds, day or night.</span></li>
+      <li><span class="ck">▸</span><span>Follow up that never forgets a name.</span></li>
+      <li><span class="ck">▸</span><span>Product selling around the clock, on the live page and on the store it links to.</span></li>
+    </ul>
+    <p style="margin-top:14px;font-size:15px;color:#f2eefc;">Star speaks 10 languages, talks with each customer in their own language, translates as the conversation happens, and your own people close through her.</p>
+    <p style="margin-top:14px;font-size:15px;color:#f2eefc;">We consult on automating the bottlenecks in a business, with systems built custom for how the team actually works. What is for sale here is results, not technology.</p>
+
+    <div class="vblock">
+      <h3>Why we built it before asking</h3>
+      <p>We open conversations with results. This board, this host, and these doors were built and proven live before any pitch was sent. Everyone else in that inbox sent words. Talk is cheap. Results speak.</p>
+    </div>
+
+    <div class="vblock">
+      <h3>When to move: today</h3>
+      <p>Atlanta Summer 2027 is the push and the board above is filling in real time. Twenty minutes with Don settles how this runs for RapStar from here. Call Michelle and she books it.</p>
+      <a class="callbtn" href="tel:+13026183977">Call Michelle, (302) 618-3977</a>
+    </div>
+  </section>
+
+  <footer>
+    <img src="sia-logo-main.png" alt="Sudden Impact Agency logo">
+    <div class="run">Running live now by Sudden Impact Agency.</div>
+    <div style="margin-top:6px;">Working sample built for RapStar Energy by Sudden Impact Agency. This is a demonstration page, not an official RapStar Energy website. Every problem quoted on this page was verified on rapstarenergy.net on December 31, 2026, and is documented in a full 25 point audit.</div>
+    <div class="call">Want a system like this answering for your business? Call Michelle at <a href="tel:+13026183977">(302) 618-3977</a></div>
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/@anam-ai/agent-widget"></script>
+<script>
+  function esc(v){
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  var BOARD_CITIES = ['Atlanta', 'Macon', 'Savannah', 'Augusta', 'Columbus'];
+
+  function renderMirror(data){
+    document.getElementById('stEntries').textContent = data.totals.entries;
+    document.getElementById('stFans').textContent = data.totals.fans;
+    document.getElementById('stStores').textContent = data.totals.stores;
+    var when = new Date(data.updatedAt);
+    document.getElementById('updatedAt').textContent = 'last read ' + when.toLocaleTimeString();
+
+    var counts = {};
+    data.cities.forEach(function(g){ counts[g.city] = g.entries.length; });
+    var html = '';
+    BOARD_CITIES.forEach(function(city){
+      html += '<div class="citycount"><div class="n">' + (counts[city] || 0) + '</div><div class="c">' + esc(city) + '</div></div>';
+    });
+    if(counts['Everywhere else']){
+      html += '<div class="citycount"><div class="n">' + counts['Everywhere else'] + '</div><div class="c">Everywhere else</div></div>';
+    }
+    document.getElementById('cityCounts').innerHTML = html;
+  }
+
+  function loadBoard(){
+    fetch('/api/board', { headers: { 'Accept': 'application/json' } })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if(data && data.ok){ renderMirror(data); }
+        else { document.getElementById('updatedAt').textContent = 'board is warming up, retrying…'; }
+      })
+      .catch(function(){
+        document.getElementById('updatedAt').textContent = 'reconnecting…';
+      });
+  }
+  loadBoard();
+  setInterval(loadBoard, 30000);
+</script>
+<script>
+  // End conversation control. The widget has no page level stop call, so the
+  // button removes the agent element from the page. The widget package
+  // documents that closing or removing the widget stops its stream and cleans
+  // up its session. A fresh element starts a new conversation.
+  (function(){
+    var agentEl = document.getElementById('anamAgentEl');
+    var controls = document.getElementById('agentControls');
+    var ended = document.getElementById('agentEnded');
+    if(!agentEl || !controls || !ended){ return; }
+    var agentId = agentEl.getAttribute('agent-id');
+    document.getElementById('endAgentBtn').addEventListener('click', function(){
+      if(agentEl){ agentEl.remove(); agentEl = null; }
+      controls.style.display = 'none';
+      ended.style.display = '';
+    });
+    document.getElementById('againAgentBtn').addEventListener('click', function(){
+      var fresh = document.createElement('anam-agent');
+      fresh.id = 'anamAgentEl';
+      fresh.setAttribute('agent-id', agentId);
+      fresh.setAttribute('layout', 'inline');
+      controls.parentNode.insertBefore(fresh, controls);
+      agentEl = fresh;
+      ended.style.display = 'none';
+      controls.style.display = '';
+    });
+  })();
+</script>
+</body>
+</html>
