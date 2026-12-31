@@ -128,7 +128,7 @@
     <div class="step"><div class="n">3</div><div class="h">You are in</div><p>You get a reference number on the spot and a confirmation in your inbox. The team has it in their system.</p></div>
   </section>
 
-  <div class="doors"><strong>Three doors, one host.</strong><br><br><strong>Join the movement:</strong> fans sign up once and get first word in their city when the 2027 flavors drop. The list is the launch engine, not a comment thread.<br><br><strong>Artist entry:</strong> entries are scored, on views, likes, and shares plus how complete the entry is, and every entrant gets the rules, the judging, and the dates back in writing. Nobody's entry dies in a DM.<br><br><strong>Stores and distributors:</strong> your inquiry lands with the sales team with your city and volume on it, and every real inquiry gets an answer. Nobody waits on an inbox nobody reads.</div>
+  <div class="doors"><strong>Three doors, one host.</strong><br><br><strong>Join the movement:</strong> fans sign up once and get first word in their city when the 2027 flavors drop. The list is the launch engine, not a comment thread.<br><br><strong>Artist entry:</strong> entries are scored, on views, likes, and shares plus how complete the entry is, and every entrant gets the rules and the judging back in writing. Nobody's entry dies in a DM.<br><br><strong>Stores and distributors:</strong> your inquiry lands with the sales team with your city and volume on it, and every real inquiry gets an answer. Nobody waits on an inbox nobody reads.</div>
 
   <section class="form-card" id="form">
     <h2>Prefer to type it? <span>Send the form.</span></h2>
@@ -210,7 +210,7 @@
       </div>
 
       <button class="submit" type="submit" id="submitBtn">Send it in</button>
-      <p class="fineprint">Sending saves your submission straight into the team's system. If that connection is ever down, sending opens your email app with it instead, so nothing gets lost.</p>
+      <p class="fineprint">Pressing send opens your email with everything filled in. Sending that email is what delivers your submission to the team.</p>
     </form>
 
     <div class="confirm" id="confirm">
@@ -292,7 +292,7 @@
       document.getElementById('refCode').textContent = ref;
       document.getElementById('summary').textContent = body + '\n\nReference: ' + ref;
       if(inSystem){
-        document.getElementById('confirmTail').textContent = 'The team has it in their system now, and your confirmation email is on its way. Nothing else to do.';
+        document.getElementById('confirmTail').textContent = 'One last step: tap the button below to send it to the team from your email. If it fits, the team reaches out on the contact info you gave.';
         mailtoBtn.style.display = 'none';
       } else {
         document.getElementById('confirmTail').textContent = 'One last step: tap the button below to send it to the team from your email. If it fits, the team reaches out on the contact info you gave.';
