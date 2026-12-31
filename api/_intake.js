@@ -17,6 +17,16 @@
  *   type "artist" — Artist entry (contest / performance submissions)
  *   type "biz"    — Store / distributor inquiry
  *
+ * SMS consent: the form's checkbox and Star's spoken ask both arrive
+ * here as sms_consent (boolean true, or the string "true" / "yes").
+ * The answer and the UTC timestamp of the save are written on the
+ * contact note ("SMS consent: YES / no" + "SMS consent recorded:"),
+ * and a YES also earns the contact the "sms-consent" tag so the
+ * texting list can be pulled in one filter. Texts only ever go to a
+ * YES. Consent capture is live in this demo; there is still no SMS
+ * send path in this build — sending activates when the brand has its
+ * own sending number.
+ *
  * After a successful save it also sends the visitor a themed
  * confirmation email in RapStar's own brand colors through the
  * HighLevel conversations API (POST /conversations/messages). EMAIL
@@ -217,6 +227,12 @@ async function createIntake(data) {
   const rawType = s(data.type);
   const type = rawType === 'artist' ? 'artist' : rawType === 'biz' ? 'biz' : 'fan';
 
+  // SMS consent: boolean true or "true"/"yes" is a yes, anything else
+  // is a no. Stamped with the save time so the consent record carries
+  // its own timestamp.
+  const smsConsent = data.sms_consent === true || /^(true|yes)$/i.test(s(data.sms_consent));
+  const consentStamp = new Date().toISOString();
+
   let firstName = '', lastName = '', contactFullName = '', phone = '', email = '', city = '';
   let displayName = '', detailLines = [];
 
@@ -297,6 +313,8 @@ async function createIntake(data) {
   const digits = phone.replace(/\D/g, '');
   const ref = 'RSE-' + (digits.slice(-6) || Math.floor(100000 + Math.random() * 900000));
   detailLines.push('Reference: ' + ref);
+  detailLines.push('SMS consent: ' + (smsConsent ? 'YES' : 'no'));
+  detailLines.push('SMS consent recorded: ' + consentStamp);
 
   let contactId, opportunityId;
   try {
@@ -320,7 +338,7 @@ async function createIntake(data) {
     //    other once the contact exists, so they run together. That keeps
     //    the whole chain fast enough for Anam's 10-second webhook limit.
     const [, , oppResp] = await Promise.all([
-      ghl('/contacts/' + contactId + '/tags', token, { tags: [TAG] }),
+      ghl('/contacts/' + contactId + '/tags', token, { tags: smsConsent ? [TAG, 'sms-consent'] : [TAG] }),
       ghl('/contacts/' + contactId + '/notes', token, {
         body: detailLines.join('\n'),
       }),
