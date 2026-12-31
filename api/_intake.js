@@ -27,6 +27,14 @@
  * send path in this build — sending activates when the brand has its
  * own sending number.
  *
+ * Live board marker: every save also earns the contact the
+ * "rapstar-live" tag. The live contest board (api/board.js) reads
+ * ONLY contacts carrying that tag, so every entry saved before the
+ * board opened — including all the proof and test entries from the
+ * funnel build — stays off the board. The board starts honest at
+ * the live window: only real entries saved from go-live onward
+ * count.
+ *
  * After a successful save it also sends the visitor a themed
  * confirmation email in RapStar's own brand colors through the
  * HighLevel conversations API (POST /conversations/messages). EMAIL
@@ -54,6 +62,8 @@ const GHL_CONVERSATIONS_VERSION = '2021-04-15';
 const PIPELINE_ID = '2jLJ4RUhCV6PVb58lL0N';
 const FIRST_STAGE_ID = 'c5553071-3508-4b51-a987-8987b7ecb814'; // "New Prospect"
 const TAG = 'rapstar-demo';
+// Live-window marker for the contest board — see the header note.
+const LIVE_TAG = 'rapstar-live';
 const SOURCE = 'RapStar demo funnel';
 
 // Featured product image carried by the confirmation email, so it
@@ -149,6 +159,11 @@ async function sendConfirmations({ token, contactId, type, ref, firstName, email
       ? 'Thanks for reaching out.'
       : 'Welcome to the movement.';
   const closingLine = 'Fuel the culture. Energy for creators, entrepreneurs, artists, athletes, gamers and dreamers.';
+  // Every link in this email carries the visitor's reference and UTM
+  // tags, so a click traces back to this exact person through the
+  // whole follow up sequence.
+  const boardUrl = 'https://rapstar.suddenimpactagency.io/live?ref=' + encodeURIComponent(ref)
+    + '&amp;utm_source=confirmation_email&amp;utm_medium=email&amp;utm_campaign=confirmation';
   const font = 'font-family:Arial,Helvetica,sans-serif;';
   const bandGradient = 'background-color:#e10074;background:linear-gradient(135deg,#e10074 30%,#8f00ff);';
   const pillGradient = 'background-color:#ffe431;background:linear-gradient(135deg,#ffe431 30%,#f95e20);';
@@ -181,6 +196,10 @@ async function sendConfirmations({ token, contactId, type, ref, firstName, email
     + '<span style="' + font + 'font-size:26px;font-weight:900;letter-spacing:0.08em;color:#090909;">' + escapeHtml(ref) + '</span>'
     + '</td></tr></table>'
     + '</td></tr>'
+    // Live board button, carrying the reference and UTM tags.
+    + '<tr><td align="center" style="padding:16px 32px 0;">'
+    + '<a href="' + boardUrl + '" style="' + font + 'display:inline-block;' + pillGradient + 'border-radius:999px;padding:10px 24px;font-size:14px;font-weight:700;color:#090909;text-decoration:none;">Watch the live board</a>'
+    + '</td></tr>'
     // Body: the team has it, reviews every real one, reaches out.
     + '<tr><td style="padding:14px 32px 0;">'
     + '<p style="' + font + 'font-size:16px;line-height:1.5;color:#ffffff;margin:0 0 12px;">' + escapeHtml(bodyLine) + '</p>'
@@ -202,9 +221,18 @@ async function sendConfirmations({ token, contactId, type, ref, firstName, email
     if (!email) {
       emailStatus = 'skipped';
     } else {
+      // emailTo is required in practice: without it the API rejects
+      // the send with "Unable to send e-mail, contact's e-mail is
+      // invalid" (proven live 2026-12-31, error code
+      // CONVERSATIONS_MSG_INVALID_EMAIL), even when the contact
+      // carries a valid address. With emailTo set to the contact's
+      // own address the same call returns 201, queued. emailTo must
+      // match the contact's primary or additional email exactly, or
+      // the API rejects it with CONVERSATIONS_MSG_INVALID_EMAILTO.
       await ghl('/conversations/messages', token, {
         type: 'Email',
         contactId,
+        emailTo: email,
         subject,
         html,
       }, GHL_CONVERSATIONS_VERSION);
@@ -338,7 +366,7 @@ async function createIntake(data) {
     //    other once the contact exists, so they run together. That keeps
     //    the whole chain fast enough for Anam's 10-second webhook limit.
     const [, , oppResp] = await Promise.all([
-      ghl('/contacts/' + contactId + '/tags', token, { tags: smsConsent ? [TAG, 'sms-consent'] : [TAG] }),
+      ghl('/contacts/' + contactId + '/tags', token, { tags: smsConsent ? [TAG, LIVE_TAG, 'sms-consent'] : [TAG, LIVE_TAG] }),
       ghl('/contacts/' + contactId + '/notes', token, {
         body: detailLines.join('\n'),
       }),
