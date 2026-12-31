@@ -3,7 +3,7 @@
  *
  * POST /api/submit  (JSON body from the funnel page form)
  *
- * Creates the submission in HighLevel (the CRM) via the shared writer in
+ * Creates the submission in the CRM via the shared writer in
  * api/_intake.js: a contact tagged "rapstar-demo", a full-detail note,
  * and an opportunity in the SIA Prospecting pipeline at "New Prospect".
  * Star's voice intake writes through the very same writer — see
