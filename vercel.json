@@ -1,1 +1,1 @@
-{"rewrites":[{"destination":"/live.html","source":"/live"},{"destination":"/representative.html","source":"/representative"},{"destination":"/drop.html","source":"/drop"}]}
+{"rewrites":[{"destination":"/live.html","source":"/live"},{"destination":"/representative.html","source":"/representative"},{"destination":"/drop.html","source":"/drop"},{"destination":"/mirror.html","source":"/mirror"},{"destination":"/text.html","source":"/text"},{"destination":"/call.html","source":"/call"}]}
