@@ -1,1 +1,1 @@
-{"rewrites":[{"destination":"/live.html","source":"/live"}]}
+{"rewrites":[{"destination":"/live.html","source":"/live"},{"destination":"/representative.html","source":"/representative"}]}
