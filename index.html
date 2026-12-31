@@ -115,7 +115,7 @@
       <div class="sstep"><span class="sn">2</span><span>Pick your door</span></div>
       <div class="sstep"><span class="sn">3</span><span>Confirmation in your inbox inside a minute</span></div>
     </div>
-    <p class="agent-note">Joining takes your <strong>name, phone, email and city</strong>. Artists, have your <strong>handles, follower counts and links</strong> ready. Star collects all of it before it counts.</p>
+    <p class="agent-note">Joining takes your <strong>name, phone, email, city and favorite flavor</strong>. Artists, have your <strong>handles, follower counts and links</strong> ready. Star collects all of it before it counts.</p>
   </section>
 
   <section class="steps">
@@ -124,7 +124,7 @@
     <div class="step"><div class="n">3</div><div class="h">You are in</div><p>You get a reference number on the spot and a confirmation in your inbox. The team has it in their system.</p></div>
   </section>
 
-  <div class="doors"><strong>Three doors, one host.</strong> Fans join the movement in under a minute. Artists enter the contests and performance slots with their links and numbers captured clean. Stores and distributors get routed to a sales conversation. Nobody waits on an inbox nobody reads.</div>
+  <div class="doors"><strong>Three doors, one host.</strong><br><br><strong>Join the movement:</strong> fans sign up once and get first word in their city when the 2027 flavors drop. The list is the launch engine, not a comment thread.<br><br><strong>Artist entry:</strong> entries are scored, on views, likes, and shares plus how complete the entry is, and every entrant gets the rules, the judging, and the dates back in writing. Nobody's entry dies in a DM.<br><br><strong>Stores and distributors:</strong> your inquiry lands with the sales team with your city and volume on it, and every real inquiry gets an answer. Nobody waits on an inbox nobody reads.</div>
 
   <section class="form-card" id="form">
     <h2>Prefer to type it? <span>Send the form.</span></h2>
@@ -145,6 +145,13 @@
           <div><label>Phone <i>*</i></label><input name="fan_phone" type="tel" autocomplete="tel"></div>
         </div>
         <label>Email <i>*</i></label><input name="fan_email" type="email" autocomplete="email">
+        <label>Favorite flavor</label>
+        <select name="favorite_flavor">
+          <option value="">Pick one</option>
+          <option>Mixed Berry</option>
+          <option>Orange Cream</option>
+          <option>Blackberry</option>
+        </select>
       </div>
 
       <!-- ARTIST FIELDS -->
@@ -182,6 +189,7 @@
           <div><label>Phone <i>*</i></label><input name="biz_phone" type="tel" autocomplete="tel"></div>
         </div>
         <label>Email <i>*</i></label><input name="biz_email" type="email" autocomplete="email">
+        <label>Expected volume (cases or packs a month, your best call)</label><input name="biz_volume" placeholder="e.g. 40 cases a month">
         <label>What do you need?</label>
         <select name="biz_need">
           <option>Stock RapStar in my store</option>
@@ -252,6 +260,7 @@
       req('Business name', v('biz_name')); req('Location', v('biz_location'));
       req('Contact name', v('biz_contact')); req('Phone', v('biz_phone')); req('Email', v('biz_email'));
       lines.push('Need: ' + v('biz_need'));
+      lines.push('Expected volume: ' + (v('biz_volume') || '-'));
       lines.push('Notes: ' + (v('biz_notes') || '-'));
     }
     if(missing.length){
@@ -291,9 +300,10 @@
       payload.city = v('fan_city');
       payload.phone = v('fan_phone');
       payload.email = v('fan_email');
+      payload.favorite_flavor = v('favorite_flavor');
     }
     ['stage_name','real_name','city','phone','email','ig_handle','ig_followers','tt_handle','tt_followers','other_socials','music_links','why_you',
-     'biz_name','biz_location','biz_contact','biz_phone','biz_email','biz_need','biz_notes']
+     'biz_name','biz_location','biz_contact','biz_phone','biz_email','biz_need','biz_volume','biz_notes']
      .forEach(function(n){ if(!payload[n]) payload[n] = v(n); });
 
     submitBtn.disabled = true;
