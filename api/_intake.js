@@ -129,10 +129,10 @@ async function sendConfirmations({ token, contactId, type, ref, firstName, email
   const greeting = 'Hi ' + (firstName || 'there') + ',';
   const refCaption = 'Your RapStar demo ' + noun + ' reference';
   const bodyLine = type === 'artist'
-    ? 'The team has your artist entry in their system and reviews every real one. If it fits, the team reaches out on the contact info you gave.'
+    ? 'The team has your artist entry in their system. Here is how it works, in writing: entries are scored on views, likes, and shares, plus how complete the entry is. The rules, the judging, and the dates for the next round come to you at this email, and every entrant hears back with their result. No entry dies in a DM again.'
     : type === 'biz'
-      ? 'The team has your store and distributor inquiry in their system and reviews every real one. If it fits, the team reaches out on the contact info you gave.'
-      : 'The team has your movement signup in their system. When the movement moves — drops, events, contests — you hear it from the team on the contact info you gave.';
+      ? 'The team has your store and distributor inquiry in their system. Here is the expectation, in writing: every real store inquiry gets an answer from the sales team at the contact info you gave. No inbox silence, no waiting on a gmail thread.'
+      : 'The team has your movement signup in their system. You get first word in your city when the 2027 flavors drop, and first word on drops, events, and contests, on the contact info you gave.';
   const thanksLine = type === 'artist'
     ? 'Thanks for stepping up.'
     : type === 'biz'
@@ -236,6 +236,7 @@ async function createIntake(data) {
       'City: ' + (city || '-'),
       'Phone: ' + (phone || '-'),
       'Email: ' + (email || '-'),
+      'Favorite flavor: ' + (s(data.favorite_flavor) || '-'),
     ];
     if (!displayName || !phone || !email) {
       throw fail(400, 'Missing your name, phone, or email — Star would not let that slide either. Fill them in and send again.');
@@ -262,6 +263,7 @@ async function createIntake(data) {
       'Other socials: ' + (s(data.other_socials) || '-'),
       'Music / video links: ' + (s(data.music_links) || '-'),
       'Why you: ' + (s(data.why_you) || '-'),
+      'Scoring (stated to entrant): views, likes, shares + completeness',
     ];
     if (!displayName || !phone || !email) {
       throw fail(400, 'Missing a name, phone, or email — Star would not let that slide either. Fill them in and send again.');
@@ -284,6 +286,7 @@ async function createIntake(data) {
       'Phone: ' + (phone || '-'),
       'Email: ' + (email || '-'),
       'Need: ' + (s(data.biz_need) || '-'),
+      'Expected volume: ' + (s(data.biz_volume) || '-'),
       'Notes: ' + (s(data.biz_notes) || '-'),
     ];
     if (!displayName || !phone || !email) {
