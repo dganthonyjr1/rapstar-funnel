@@ -39,6 +39,14 @@
   .agent-head .t{font-weight:800;font-size:17px;}
   .agent-head .s{color:#c9c2d9;font-size:13px;}
   anam-agent{display:block;width:100%;max-width:780px;margin:0 auto;aspect-ratio:3/2;height:auto;border-radius:12px;overflow:hidden;background:#000;}
+  .warm-note{max-width:780px;margin:0 auto 12px;background:var(--panel2);border:1px solid var(--plum);border-radius:10px;padding:9px 12px;text-align:center;color:#f2eefc;font-size:13.5px;}
+  .agent-controls{text-align:center;margin-top:12px;}
+  .end-btn{background:transparent;color:#fff;border:2px solid var(--pink);font-weight:800;font-size:14.5px;padding:11px 22px;border-radius:10px;cursor:pointer;text-transform:uppercase;letter-spacing:.03em;}
+  .end-btn:active{transform:scale(.99);}
+  .end-hint{color:#c9c2d9;font-size:12.5px;margin-top:8px;}
+  .ended-box{max-width:780px;margin:12px auto 0;background:var(--panel2);border:1px solid var(--plum);border-radius:12px;padding:18px;text-align:center;}
+  .ended-box p{font-size:15px;color:#f2eefc;margin-bottom:12px;}
+  .again-btn{background:linear-gradient(135deg,var(--pink) 30%,var(--violet));color:#fff;border:none;font-weight:900;font-size:15px;padding:12px 20px;border-radius:10px;cursor:pointer;text-transform:uppercase;letter-spacing:.03em;}
   .agent-note{text-align:center;color:#c9c2d9;font-size:13px;margin-top:10px;}
   .agent-note strong{color:#fff;}
   /* hero value strip */
@@ -112,7 +120,16 @@
         <div class="s">Voice or type. Three doors, one host: movement signup, artist entry, stores and distribution.</div>
       </div>
     </div>
-    <anam-agent agent-id="76ecda36-9210-4fbf-a0f1-2e61152f7aba" layout="inline"></anam-agent>
+    <p class="warm-note">Give her a few seconds to warm up. On some connections her voice and picture can run a step apart. She settles in as you talk.</p>
+    <anam-agent id="anamAgentEl" agent-id="76ecda36-9210-4fbf-a0f1-2e61152f7aba" layout="inline"></anam-agent>
+    <div class="agent-controls" id="agentControls">
+      <button type="button" class="end-btn" id="endAgentBtn">End conversation</button>
+      <p class="end-hint">Tap end when you are done and she stops right away. Nothing keeps running.</p>
+    </div>
+    <div class="ended-box" id="agentEnded" style="display:none;">
+      <p>Conversation ended. Thanks for talking with Star.</p>
+      <button type="button" class="again-btn" id="againAgentBtn">Talk to Star again</button>
+    </div>
     <div class="strip">
       <div class="sstep"><span class="sn">1</span><span>Talk to Star</span></div>
       <div class="sstep"><span class="sn">2</span><span>Pick your door</span></div>
@@ -341,6 +358,34 @@
       showConfirm(localRef, false);
     });
   });
+</script>
+<script>
+  // End conversation control. The widget has no page level stop call, so the
+  // button removes the anam-agent element from the page. The widget package
+  // documents that closing or removing the widget stops its stream and cleans
+  // up its session. A fresh element starts a new conversation.
+  (function(){
+    var agentEl = document.getElementById('anamAgentEl');
+    var controls = document.getElementById('agentControls');
+    var ended = document.getElementById('agentEnded');
+    if(!agentEl || !controls || !ended){ return; }
+    var agentId = agentEl.getAttribute('agent-id');
+    document.getElementById('endAgentBtn').addEventListener('click', function(){
+      if(agentEl){ agentEl.remove(); agentEl = null; }
+      controls.style.display = 'none';
+      ended.style.display = '';
+    });
+    document.getElementById('againAgentBtn').addEventListener('click', function(){
+      var fresh = document.createElement('anam-agent');
+      fresh.id = 'anamAgentEl';
+      fresh.setAttribute('agent-id', agentId);
+      fresh.setAttribute('layout', 'inline');
+      controls.parentNode.insertBefore(fresh, controls);
+      agentEl = fresh;
+      ended.style.display = 'none';
+      controls.style.display = '';
+    });
+  })();
 </script>
 </body>
 </html>
