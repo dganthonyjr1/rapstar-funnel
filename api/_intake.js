@@ -198,7 +198,7 @@ async function sendConfirmations({ token, contactId, type, ref, firstName, email
     + '</td></tr>'
     // Live board button, carrying the reference and UTM tags.
     + '<tr><td align="center" style="padding:16px 32px 0;">'
-    + '<a href="' + boardUrl + '" style="' + font + 'display:inline-block;' + pillGradient + 'border-radius:999px;padding:10px 24px;font-size:14px;font-weight:700;color:#090909;text-decoration:none;">Watch the live board</a>'
+    + '<a href="' + boardUrl + '" style="' + font + 'display:inline-block;' + pillGradient + 'border-radius:999px;padding:13px 28px;font-size:14px;font-weight:700;color:#090909;text-decoration:none;">Watch the live board</a>'
     + '</td></tr>'
     // Body: the team has it, reviews every real one, reaches out.
     + '<tr><td style="padding:14px 32px 0;">'
