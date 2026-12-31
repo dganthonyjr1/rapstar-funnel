@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fuel The Culture — RapStar Energy Movement Signups (Working Sample)</title>
+<meta name="description" content="Working sample built for RapStar Energy by Sudden Impact Agency. Talk to Star, the live AI host, and join the movement, enter as an artist, or talk stores and distribution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* RapStar Energy's own palette, pulled from rapstarenergy.net theme CSS 2026-12-30 */
+    --black:#000000; --ink:#090909; --panel:#181124; --panel2:#24102f; --plum:#4c1c35;
+    --pink:#e10074; --violet:#8f00ff; --purple:#8318cd;
+    --gold:#ffe431; --orange:#f95e20; --gold2:#f2a23f;
+    --white:#ffffff; --grey:#808080;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black);color:var(--white);font-family:'Segoe UI',Arial,Helvetica,sans-serif;line-height:1.45;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 56px;}
+  /* top bar */
+  .topbar{display:flex;align-items:center;gap:12px;padding:16px 0 6px;}
+  .topbar img{width:44px;height:44px;object-fit:contain;}
+  .topbar .sample{font-size:12.5px;color:#c9c2d9;letter-spacing:.04em;text-transform:uppercase;}
+  .topbar .sample strong{color:var(--white);}
+  /* hero */
+  .hero{text-align:center;padding:34px 18px 22px;margin:10px -18px 0;background:linear-gradient(115deg,#090909 0%,#181124 48%,#4c1c35 100%);border-radius:0 0 22px 22px;}
+  .kicker{display:inline-block;background:linear-gradient(135deg,var(--pink) 30%,var(--violet));color:#fff;font-weight:800;letter-spacing:.14em;font-size:12px;padding:6px 14px;border-radius:999px;text-transform:uppercase;}
+  h1{font-family:'Titan One',Impact,'Arial Black','Segoe UI',sans-serif;font-weight:400;font-size:clamp(44px,11vw,84px);line-height:.98;letter-spacing:.01em;text-transform:uppercase;margin:18px 0 6px;}
+  h1 .g{background:linear-gradient(180deg,var(--gold),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  h1 .p{color:var(--pink);}
+  .sub{max-width:640px;margin:10px auto 0;color:#f2eefc;font-size:clamp(16px,4.4vw,19px);}
+  .sub strong{color:var(--gold);}
+  /* agent */
+  .agent-card{background:var(--panel);border:2px solid var(--pink);border-radius:18px;padding:14px;margin:28px 0 6px;box-shadow:0 0 0 4px rgba(143,0,255,.16), 0 18px 40px rgba(0,0,0,.55);}
+  .agent-head{display:flex;align-items:center;gap:10px;padding:2px 4px 12px;}
+  .dot{width:11px;height:11px;border-radius:50%;background:#37d67a;box-shadow:0 0 10px #37d67a;flex:none;}
+  .agent-head .t{font-weight:800;font-size:17px;}
+  .agent-head .s{color:#c9c2d9;font-size:13px;}
+  anam-agent{display:block;width:100%;max-width:780px;margin:0 auto;aspect-ratio:3/2;height:auto;border-radius:12px;overflow:hidden;background:#000;}
+  .agent-note{text-align:center;color:#c9c2d9;font-size:13px;margin-top:10px;}
+  .agent-note strong{color:#fff;}
+  /* hero value strip */
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:left;}
+  .sstep{background:var(--panel2);border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:700;line-height:1.3;display:flex;gap:7px;align-items:flex-start;}
+  .sstep .sn{font-family:'Titan One',Impact,'Arial Black',sans-serif;color:var(--gold);font-size:14px;line-height:1.25;flex:none;}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 4px;}
+  @media (max-width:640px){ .steps{grid-template-columns:1fr;} }
+  .step{background:var(--panel2);border-radius:14px;padding:16px;border-top:4px solid var(--violet);}
+  .step .n{font-family:'Titan One',Impact,'Arial Black',sans-serif;font-size:26px;color:var(--gold);}
+  .step .h{font-weight:800;margin:4px 0 4px;font-size:16px;}
+  .step p{color:#c9c2d9;font-size:14px;}
+  /* doors strip */
+  .doors{margin:26px 0 0;background:linear-gradient(90deg,rgba(225,0,116,.16),rgba(143,0,255,.14));border:1px solid rgba(225,0,116,.4);border-radius:14px;padding:16px 18px;font-size:15px;}
+  .doors strong{color:var(--gold);}
+  /* form */
+  .form-card{background:var(--panel);border-radius:18px;padding:22px 18px;margin-top:30px;border:1px solid var(--plum);}
+  .form-card h2{font-family:'Titan One',Impact,'Arial Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,6vw,34px);letter-spacing:.02em;}
+  .form-card h2 span{color:var(--pink);}
+  .form-card .fp{color:#c9c2d9;font-size:14.5px;margin:6px 0 16px;}
+  .toggle{display:flex;gap:8px;margin-bottom:18px;}
+  .toggle button{flex:1;padding:12px;border-radius:10px;border:2px solid var(--plum);background:var(--panel);color:#fff;font-weight:800;font-size:15px;cursor:pointer;}
+  .toggle button.on{border-color:var(--pink);background:rgba(225,0,116,.14);color:#fff;}
+  @media (max-width:560px){ .toggle{flex-direction:column;} }
+  label{display:block;font-size:13px;font-weight:700;letter-spacing:.03em;margin:14px 0 5px;color:#f2eefc;}
+  label i{color:var(--pink);font-style:normal;}
+  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--plum);background:var(--panel);color:#fff;font-size:16px;font-family:inherit;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--violet);border-color:var(--violet);}
+  textarea{min-height:96px;resize:vertical;}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media (max-width:560px){ .row{grid-template-columns:1fr;} }
+  .submit{width:100%;margin-top:22px;background:linear-gradient(135deg,var(--pink) 30%,var(--violet));color:#fff;border:none;font-weight:900;font-size:18px;letter-spacing:.03em;padding:15px;border-radius:12px;cursor:pointer;text-transform:uppercase;}
+  .submit:active{transform:scale(.99);}
+  .fineprint{color:#c9c2d9;font-size:12.5px;margin-top:12px;text-align:center;}
+  .confirm{display:none;background:#0f2417;border:1px solid #37d67a;border-radius:14px;padding:20px;margin-top:22px;}
+  .confirm h3{color:#37d67a;font-size:20px;margin-bottom:6px;}
+  .confirm p{font-size:14.5px;color:#f2eefc;}
+  .confirm .ref{font-weight:900;color:var(--gold);letter-spacing:.05em;}
+  .confirm a.send{display:inline-block;margin-top:14px;background:linear-gradient(135deg,var(--pink) 30%,var(--violet));color:#fff;font-weight:900;text-decoration:none;padding:12px 18px;border-radius:10px;}
+  .confirm pre{white-space:pre-wrap;background:#000;border:1px solid var(--plum);border-radius:10px;padding:12px;margin-top:12px;font-size:13px;color:#e8e4f5;max-height:240px;overflow:auto;}
+  /* footer */
+  footer{margin-top:40px;text-align:center;color:#c9c2d9;font-size:13px;}
+  footer img{width:54px;height:54px;object-fit:contain;margin-bottom:8px;}
+  footer .call{color:#f2eefc;font-size:14px;margin-top:6px;}
+  footer .call strong{color:var(--gold);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <img src="sia-logo-main.png" alt="Sudden Impact Agency logo">
+    <div class="sample">Working sample built for <strong>RapStar Energy</strong> by <strong>Sudden Impact Agency</strong></div>
+  </div>
+
+  <section class="hero">
+    <span class="kicker">Atlanta Summer 2026 · The Movement Is Moving</span>
+    <h1>Fuel <span class="p">The</span><br><span class="g">Culture.</span></h1>
+    <p class="sub">More than energy. It is a movement. Right now the movement signs up off a QR code and a prayer. This is the front door it deserves. <strong>Talk to Star</strong>, the live host. Join the movement, enter as an artist, or talk stores and distribution. She takes it all, and it lands with the team.</p>
+  </section>
+
+  <section class="agent-card" id="talk">
+    <div class="agent-head">
+      <span class="dot"></span>
+      <div>
+        <div class="t">Star is live. Tap her and talk.</div>
+        <div class="s">Voice or type. Three doors, one host: movement signup, artist entry, stores and distribution.</div>
+      </div>
+    </div>
+    <anam-agent agent-id="76ecda36-9210-4fbf-a0f1-2e61152f7aba" layout="inline"></anam-agent>
+    <div class="strip">
+      <div class="sstep"><span class="sn">1</span><span>Talk to Star</span></div>
+      <div class="sstep"><span class="sn">2</span><span>Pick your door</span></div>
+      <div class="sstep"><span class="sn">3</span><span>Confirmation in your inbox inside a minute</span></div>
+    </div>
+    <p class="agent-note">Joining takes your <strong>name, phone, email and city</strong>. Artists, have your <strong>handles, follower counts and links</strong> ready. Star collects all of it before it counts.</p>
+  </section>
+
+  <section class="steps">
+    <div class="step"><div class="n">1</div><div class="h">Talk to Star</div><p>Tap the screen above and say what you came for: join the movement, enter as an artist, or stock the drink.</p></div>
+    <div class="step"><div class="n">2</div><div class="h">Answer for real</div><p>Your name, your city, your numbers, your links. Star reads your phone and email back so nothing lands wrong.</p></div>
+    <div class="step"><div class="n">3</div><div class="h">You are in</div><p>You get a reference number on the spot and a confirmation in your inbox. The team has it in their system.</p></div>
+  </section>
+
+  <div class="doors"><strong>Three doors, one host.</strong> Fans join the movement in under a minute. Artists enter the contests and performance slots with their links and numbers captured clean. Stores and distributors get routed to a sales conversation. Nobody waits on an inbox nobody reads.</div>
+
+  <section class="form-card" id="form">
+    <h2>Prefer to type it? <span>Send the form.</span></h2>
+    <p class="fp">Same questions Star asks, in writing. Pick your door and fill it all in. Half a submission does not count.</p>
+
+    <div class="toggle">
+      <button type="button" id="tgFan" class="on">Join the movement</button>
+      <button type="button" id="tgArtist">Artist entry</button>
+      <button type="button" id="tgBiz">Store / distributor</button>
+    </div>
+
+    <form id="intake" novalidate>
+      <!-- FAN FIELDS -->
+      <div id="fanFields">
+        <label>Full name <i>*</i></label><input name="full_name" autocomplete="name">
+        <div class="row">
+          <div><label>City <i>*</i></label><input name="fan_city" autocomplete="address-level2"></div>
+          <div><label>Phone <i>*</i></label><input name="fan_phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <label>Email <i>*</i></label><input name="fan_email" type="email" autocomplete="email">
+      </div>
+
+      <!-- ARTIST FIELDS -->
+      <div id="artistFields" style="display:none;">
+        <div class="row">
+          <div><label>Stage name <i>*</i></label><input name="stage_name" autocomplete="off"></div>
+          <div><label>Real name <i>*</i></label><input name="real_name" autocomplete="name"></div>
+        </div>
+        <div class="row">
+          <div><label>City <i>*</i></label><input name="city" autocomplete="address-level2"></div>
+          <div><label>Phone <i>*</i></label><input name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <label>Email <i>*</i></label><input name="email" type="email" autocomplete="email">
+        <div class="row">
+          <div><label>Instagram handle</label><input name="ig_handle" placeholder="@yourhandle"></div>
+          <div><label>Instagram followers</label><input name="ig_followers" inputmode="numeric" placeholder="e.g. 25000"></div>
+        </div>
+        <div class="row">
+          <div><label>TikTok handle</label><input name="tt_handle" placeholder="@yourhandle"></div>
+          <div><label>TikTok followers</label><input name="tt_followers" inputmode="numeric" placeholder="e.g. 80000"></div>
+        </div>
+        <label>Other socials (YouTube, X, Twitch, with followers)</label><input name="other_socials">
+        <label>Music and video links (Spotify, Apple Music, YouTube, SoundCloud, TikTok) <i>*</i></label><textarea name="music_links" placeholder="Paste your links, one per line"></textarea>
+        <label>Why you? Why should the movement put you on? <i>*</i></label><textarea name="why_you" placeholder="Your city, your fans, your story. What happens when your people see you up there with RapStar?"></textarea>
+      </div>
+
+      <!-- BUSINESS FIELDS -->
+      <div id="bizFields" style="display:none;">
+        <div class="row">
+          <div><label>Business name <i>*</i></label><input name="biz_name" autocomplete="organization"></div>
+          <div><label>Location (city, state) <i>*</i></label><input name="biz_location"></div>
+        </div>
+        <div class="row">
+          <div><label>Your name <i>*</i></label><input name="biz_contact" autocomplete="name"></div>
+          <div><label>Phone <i>*</i></label><input name="biz_phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <label>Email <i>*</i></label><input name="biz_email" type="email" autocomplete="email">
+        <label>What do you need?</label>
+        <select name="biz_need">
+          <option>Stock RapStar in my store</option>
+          <option>Restock / reorder</option>
+          <option>Distribution conversation</option>
+          <option>Something else</option>
+        </select>
+        <label>Anything else the sales team should know?</label><textarea name="biz_notes"></textarea>
+      </div>
+
+      <button class="submit" type="submit" id="submitBtn">Send it in</button>
+      <p class="fineprint">Sending saves your submission straight into the team's system. If that connection is ever down, sending opens your email app with it instead, so nothing gets lost.</p>
+    </form>
+
+    <div class="confirm" id="confirm">
+      <h3>You are in.</h3>
+      <p>Your reference is <span class="ref" id="refCode"></span>. <span id="confirmTail">One last step: tap the button below to send it to the team from your email. If it fits, the team reaches out on the contact info you gave.</span></p>
+      <a class="send" id="mailtoBtn" href="#">Send it to the team</a>
+      <pre id="summary"></pre>
+    </div>
+  </section>
+
+  <footer>
+    <img src="sia-logo-main.png" alt="Sudden Impact Agency logo">
+    <div>Working sample built for RapStar Energy by Sudden Impact Agency. This is a demonstration page, not an official RapStar Energy website.</div>
+    <div class="call">Want a system like this answering for your business? Call Michelle at <strong>(302) 618-3977</strong></div>
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/@anam-ai/agent-widget"></script>
+<script>
+  var mode = 'fan';
+  var tgF = document.getElementById('tgFan'), tgA = document.getElementById('tgArtist'), tgB = document.getElementById('tgBiz');
+  var fF = document.getElementById('fanFields'), aF = document.getElementById('artistFields'), bF = document.getElementById('bizFields');
+  function setMode(m){
+    mode = m;
+    tgF.classList.toggle('on', m === 'fan');
+    tgA.classList.toggle('on', m === 'artist');
+    tgB.classList.toggle('on', m === 'biz');
+    fF.style.display = m === 'fan' ? '' : 'none';
+    aF.style.display = m === 'artist' ? '' : 'none';
+    bF.style.display = m === 'biz' ? '' : 'none';
+  }
+  tgF.addEventListener('click', function(){ setMode('fan'); });
+  tgA.addEventListener('click', function(){ setMode('artist'); });
+  tgB.addEventListener('click', function(){ setMode('biz'); });
+
+  document.getElementById('intake').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target, v = function(n){ return (f.elements[n] && f.elements[n].value || '').trim(); };
+    var lines = [], missing = [];
+    function req(label, val){ if(!val){ missing.push(label); } lines.push(label + ': ' + (val || '-')); }
+    if(mode === 'fan'){
+      lines.push('TYPE: Movement signup');
+      req('Full name', v('full_name')); req('City', v('fan_city'));
+      req('Phone', v('fan_phone')); req('Email', v('fan_email'));
+    } else if(mode === 'artist'){
+      lines.push('TYPE: Artist entry');
+      req('Stage name', v('stage_name')); req('Real name', v('real_name'));
+      req('City', v('city')); req('Phone', v('phone')); req('Email', v('email'));
+      lines.push('Instagram: ' + (v('ig_handle') || '-') + ' (' + (v('ig_followers') || '0') + ' followers)');
+      lines.push('TikTok: ' + (v('tt_handle') || '-') + ' (' + (v('tt_followers') || '0') + ' followers)');
+      lines.push('Other socials: ' + (v('other_socials') || '-'));
+      req('Music and video links', v('music_links')); req('Why you', v('why_you'));
+    } else {
+      lines.push('TYPE: Store / distributor inquiry');
+      req('Business name', v('biz_name')); req('Location', v('biz_location'));
+      req('Contact name', v('biz_contact')); req('Phone', v('biz_phone')); req('Email', v('biz_email'));
+      lines.push('Need: ' + v('biz_need'));
+      lines.push('Notes: ' + (v('biz_notes') || '-'));
+    }
+    if(missing.length){
+      alert('A few required pieces are missing: ' + missing.join(', ') + '. Star would not let that slide either. Fill them in and send again.');
+      return;
+    }
+    var phone = mode === 'fan' ? v('fan_phone') : mode === 'artist' ? v('phone') : v('biz_phone');
+    var digits = phone.replace(/\D/g, '');
+    var localRef = 'RSE-' + (digits.slice(-6) || Math.floor(100000 + Math.random()*900000));
+    var body = lines.join('\n');
+    var submitBtn = document.getElementById('submitBtn');
+    var confirmBox = document.getElementById('confirm');
+    var mailtoBtn = document.getElementById('mailtoBtn');
+    var noun = mode === 'artist' ? 'entry' : mode === 'biz' ? 'inquiry' : 'signup';
+
+    function showConfirm(ref, inSystem){
+      try { localStorage.setItem('rse_' + ref, body); } catch(err){}
+      document.getElementById('refCode').textContent = ref;
+      document.getElementById('summary').textContent = body + '\n\nReference: ' + ref;
+      if(inSystem){
+        document.getElementById('confirmTail').textContent = 'The team has it in their system now, and your confirmation email is on its way. Nothing else to do.';
+        mailtoBtn.style.display = 'none';
+      } else {
+        document.getElementById('confirmTail').textContent = 'One last step: tap the button below to send it to the team from your email. If it fits, the team reaches out on the contact info you gave.';
+        mailtoBtn.style.display = '';
+        mailtoBtn.href = 'mailto:don@suddenimpactagency.io?subject=' + encodeURIComponent('RapStar demo ' + noun + ' ' + ref) + '&body=' + encodeURIComponent(body + '\n\nReference: ' + ref);
+      }
+      confirmBox.style.display = 'block';
+      confirmBox.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    // Send it to the CRM (HighLevel) through the site's own submit endpoint.
+    // The fan door posts the shared field names the writer expects.
+    var payload = { type: mode };
+    if(mode === 'fan'){
+      payload.full_name = v('full_name');
+      payload.city = v('fan_city');
+      payload.phone = v('fan_phone');
+      payload.email = v('fan_email');
+    }
+    ['stage_name','real_name','city','phone','email','ig_handle','ig_followers','tt_handle','tt_followers','other_socials','music_links','why_you',
+     'biz_name','biz_location','biz_contact','biz_phone','biz_email','biz_need','biz_notes']
+     .forEach(function(n){ if(!payload[n]) payload[n] = v(n); });
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      return r.json().catch(function(){ return { ok:false }; });
+    }).then(function(data){
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send it in';
+      if(data && data.ok && data.ref){
+        showConfirm(data.ref, true);
+      } else {
+        // CRM connection did not take it — fall back to email so nothing is lost.
+        showConfirm(localRef, false);
+      }
+    }).catch(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send it in';
+      showConfirm(localRef, false);
+    });
+  });
+</script>
+</body>
+</html>
